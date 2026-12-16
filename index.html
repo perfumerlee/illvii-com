@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- ILLVII Small MVP v0.23 | schema 1 | independent from order site v1.06 -->
+<!-- ILLVII Small MVP v0.24 | schema 1 | independent from order site v1.06 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/illvii-pattern-yellow.svg" type="image/svg+xml"><title>ILLVII — A World of Your Own.</title>
-<meta name="application-version" content="0.23">
+<meta name="application-version" content="0.24">
 <link rel="canonical" href="https://illvii.com/">
 <link rel="image_src" href="https://illvii.com/assets/world-preview-v016.jpg">
 <meta name="description" content="향을 경험하고, 당신만의 색과 단어, 이야기를 남겨보세요.">
@@ -126,6 +126,13 @@
 @keyframes futureChipPulse{0%,15%,46%,82%,100%{box-shadow:0 0 0 0 #696a6500}30%,65%{box-shadow:0 0 0 4px #696a652e;border-color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){.futureColorRow.colorCueActive .futureColorTip,.futureColorRow.colorCueActive input[type=color]{animation:none!important;transform:none!important;opacity:1!important}}
 
+/* v0.24 — guided preview scroll, always yields to the visitor. */
+.futureScroll{scroll-behavior:auto;overflow-anchor:none}
+#futureModal>.dhead{gap:8px;min-width:0}
+.futureMore{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 0;border:0;background:transparent;color:var(--muted);font-size:11px;line-height:1.5;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.futureMore:hover,.futureMore:focus-visible{color:var(--ink)}
+.futureMore[aria-hidden=true]{visibility:hidden;pointer-events:none}
+@media(max-width:360px){#futureModal .futureLabel{font-size:10px;letter-spacing:.04em;gap:4px}.futureMore{font-size:10px}.futureControls .futureActions button{font-size:11px;white-space:nowrap;padding-inline:4px}.futureArchiveHead strong{white-space:nowrap}.futureArchiveHead .micro{font-size:9px;letter-spacing:.06em;white-space:nowrap}}
 </style></head><body>
 <header><div class="head"><a class="logo labelLogo" href="#top" aria-label="ILLVII"><img src="./assets/illvii-label-logo.svg" alt="ILLVII" width="90" height="26"></a><nav class="nav" aria-label="메인 메뉴"><a href="#archive">WORLD</a><a href="#shop">향 경험하기</a><button id="deliveryBtn">배송확인</button><button id="createNav">PASS</button></nav></div></header>
 <main class="wrap" id="top"><p id="demoNotice" class="notice" hidden>DEMO · 가상 데이터 및 가상 가격 / 실제 주문 및 저장 없음</p><section class="hero"><div><div class="micro">Independent Olfactory Project</div><h1>당신의 세계를<br>남겨주세요.</h1><p>향에서 시작되는 나만의 작은 공간.</p><div class="actions"><button class="primary" id="start">나의 세계 만들기 ↗</button><a href="#archive">다른 세계 둘러보기</a></div><button type="button" class="futureLink" id="futureLink">앞으로의 ILLVII 미리보기 ↗</button></div><div class="worldfield"><div class="fieldhead"><span class="micro">A WORLD OF YOUR OWN.</span><button type="button" id="motion" class="motionToggle" aria-label="세계 그래픽 정지" aria-pressed="false"><span class="motionIcon" aria-hidden="true">■</span><span class="motionText">정지</span></button></div><canvas id="field" aria-label="세계 그래픽. 아래 아카이브에서도 기록을 열람할 수 있습니다"></canvas><div class="fieldfoot"><span class="micro" id="worldCount">— WORLDS</span><span class="emptyhint">세계를 눌러보세요.</span></div></div></section>
@@ -262,7 +269,7 @@
 <dialog id="modal" class="dialog"><div class="dhead"><span class="micro" id="dialogLabel">ILLVII</span><button id="close" type="button" aria-label="닫기">닫기 ×</button></div><div id="dialogBody"></div></dialog>
 
 <dialog id="futureModal" class="dialog" aria-labelledby="futureTitle" aria-describedby="futureDescription futureDisclaimer">
-  <div class="dhead"><span class="futureLabel">ILLVII / FUTURE PREVIEW</span></div>
+  <div class="dhead"><span class="futureLabel">ILLVII / FUTURE PREVIEW</span><button type="button" class="futureMore" id="futureMore" aria-hidden="true" tabindex="-1">아래로 더 보기 ↓</button></div>
   <div class="futureScroll" id="futureScroll" tabindex="0" aria-label="미리보기 내용">
   <h2 id="futureTitle" tabindex="-1" autofocus>당신의 세계가 더해지면.</h2>
   <p class="futureIntro" id="futureDescription">향을 경험한 사람들이 남긴 색과 이야기로 이 공간이 채워집니다.</p>
@@ -291,7 +298,7 @@
 <script>
 // 새 WORLD 전용 Apps Script 웹앱의 /exec URL을 입력하세요. 기존 주문 API URL과 혼용하지 않습니다.
 const ORDER_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzLGeGg-Kmj7Tci9EgSbzFpG-anAEfoXbsLh2sELRshmGS-s92_8pz2K3z0r1-m-3bopA/exec';
-const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.23',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
+const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.24',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
 function randomId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}
 const demoStories=[['#A6B8A5','고요함','기억','숲','오래전에 걸었던 숲길이 생각났다. 다시 돌아가고 싶은 어느 날의 공기였다.'],['#D0AA96','햇살','온기','오후','햇살이 스며드는 오래된 방에서 잠시 시간을 잊어버린 듯한 느낌이었다.'],['#91A8BE','여행','새벽','자유','낯선 도시에서 맞이한 첫 아침의 차분하고 맑은 공기가 떠올랐다.'],['#B4A1C4','꿈','상상','밤','잠들기 직전에 떠오르는 희미한 기억처럼 조용히 사라지는 향이었다.'],['#D6C18A','빛','설렘','여름','어디론가 떠나고 싶은 날의 마음과 닮아 있어 한참을 머물고 싶었다.'],['#BE94A5','시간','꽃','그리움','오래도록 간직하고 싶은 순간을 작은 상자 속에 담아둔 듯한 기분이었다.']];
 const demoWorlds=demoStories.map((x,i)=>({id:'W-DEMO-'+String(i+1).padStart(3,'0'),no:i+1,scent:'2026-00'+(i%3+1),color:x[0],keywords:x.slice(1,4),story:x[4],seed:i+1,renderer:1,date:'2026-12-13'}));let home=null,cart=[],requestId=null,submitting=false,pass=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hit=[],time=0,last=0;const colors=demoWorlds.map(w=>w.color);
@@ -572,13 +579,44 @@ function startFutureColorCue(){stopFutureColorCue();if(futureChosen||futureCueTo
 function touchFutureColorCue(){futureCueTouched=true;stopFutureColorCue()}
 futureCueRow.addEventListener('pointerdown',touchFutureColorCue);futureCueRow.addEventListener('focusin',touchFutureColorCue);
 $('futureColorTip').addEventListener('animationend',e=>{if(e.animationName==='futureTipNudge')futureCueRow.classList.remove('colorCueActive')});
-function openFuture(){if(futureModal.open||$('modal').open)return;$('futureHideDay').checked=false;sizeFutureViewport();futureModal.showModal();$('futureScroll').scrollTop=0;syncFutureMotion();startFutureColorCue();}
+// One slow, non-looping tour only when content is clipped on a compact screen.
+const futureScrollBox=$('futureScroll'),futureMore=$('futureMore');
+let futureScrollRAF=0,futureScrollTimer=0,futureScrollExpected=0,futureScrollCarry=0,futureScrollLast=0,futureScrollHold=0,futureScrollHeld=false,futureScrollActive=false;
+function futureScrollMax(){return Math.max(0,futureScrollBox.scrollHeight-futureScrollBox.clientHeight)}
+function updateFutureMore(){const more=futureModal.open&&futureScrollMax()-futureScrollBox.scrollTop>3;futureMore.setAttribute('aria-hidden',String(!more));futureMore.tabIndex=more?0:-1;const label=futureScrollActive?'자동 이동 정지 ■':'아래로 더 보기 ↓';if(futureMore.textContent!==label){futureMore.textContent=label}futureMore.setAttribute('aria-label',futureScrollActive?'미리보기 자동 스크롤 정지':'미리보기 아래 내용 더 보기')}
+function stopFutureScroll(){if(futureScrollTimer)clearTimeout(futureScrollTimer);if(futureScrollRAF)cancelAnimationFrame(futureScrollRAF);futureScrollTimer=0;futureScrollRAF=0;futureScrollActive=false;futureScrollLast=0;updateFutureMore()}
+function futureScrollFrame(now){futureScrollRAF=0;if(!futureScrollActive||!futureModal.open||document.hidden||futureCueReduced.matches||futurePaused){stopFutureScroll();return}
+  const max=futureScrollMax(),actual=futureScrollBox.scrollTop;
+  if(max-actual<=1||Math.abs(actual-futureScrollExpected)>2){stopFutureScroll();return}
+  const dt=futureScrollLast?Math.min(50,now-futureScrollLast):0;futureScrollLast=now;
+  if(now<futureScrollHold){futureScrollRAF=requestAnimationFrame(futureScrollFrame);return}
+  const color=futureCueRow.getBoundingClientRect(),clip=futureScrollBox.getBoundingClientRect();
+  if(!futureScrollHeld&&color.top>=clip.top&&color.bottom<=clip.bottom-8){futureScrollHeld=true;futureScrollHold=now+2300;futureScrollRAF=requestAnimationFrame(futureScrollFrame);return}
+  // Fractional accumulation prevents pixel rounding from speeding up or stopping the tour.
+  futureScrollCarry+=dt*.032;const step=Math.floor(futureScrollCarry);futureScrollCarry-=step;
+  if(step){futureScrollBox.scrollTop=Math.min(max,actual+step);futureScrollExpected=futureScrollBox.scrollTop}
+  updateFutureMore();if(max-futureScrollBox.scrollTop<=1){stopFutureScroll();return}futureScrollRAF=requestAnimationFrame(futureScrollFrame);
+}
+function startFutureScroll(){stopFutureScroll();if(!futureModal.open||futureCueReduced.matches||futurePaused||document.hidden||!(innerWidth<=730||(window.visualViewport?.height||innerHeight)<=650)||futureScrollMax()<8)return;
+  futureScrollActive=true;futureScrollExpected=futureScrollBox.scrollTop;futureScrollCarry=0;futureScrollLast=0;futureScrollHold=0;futureScrollHeld=false;updateFutureMore();
+  futureScrollTimer=setTimeout(()=>{futureScrollTimer=0;if(futureScrollActive)futureScrollRAF=requestAnimationFrame(futureScrollFrame)},1600);
+}
+// Touch, wheel, scrollbar dragging and keyboard navigation retain native scrolling.
+for(const event of ['pointerdown','touchstart','wheel','keydown'])futureModal.addEventListener(event,e=>{if(event==='pointerdown'&&e.target.closest('#futureMore'))return;if(event==='touchstart'&&e.target.closest('#futureMore'))return;if(event==='keydown'&&e.target===futureMore&&(e.key==='Enter'||e.key===' '))return;stopFutureScroll()},{passive:true,capture:true});
+futureScrollBox.addEventListener('scroll',()=>{if(futureScrollActive&&Math.abs(futureScrollBox.scrollTop-futureScrollExpected)>2)stopFutureScroll();else updateFutureMore()},{passive:true});
+futureMore.addEventListener('click',()=>{if(futureScrollActive){stopFutureScroll();return}futureScrollBox.scrollBy({top:Math.max(80,Math.round(futureScrollBox.clientHeight*.75)),behavior:futureCueReduced.matches?'auto':'smooth'})});
+futureModal.addEventListener('focusin',e=>{if(e.target!==$('futureTitle')&&e.target!==futureMore)stopFutureScroll()});
+function onFutureViewportChange(){if(!futureModal.open)return;if(futureScrollActive){futureScrollExpected=futureScrollBox.scrollTop;if(futureScrollMax()-futureScrollExpected<=1)stopFutureScroll()}updateFutureMore()}
+window.addEventListener('resize',onFutureViewportChange);window.visualViewport?.addEventListener('resize',onFutureViewportChange);
+futureCueReduced.addEventListener?.('change',e=>{if(e.matches)stopFutureScroll()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFutureScroll()});
+function openFuture(){if(futureModal.open||$('modal').open)return;$('futureHideDay').checked=false;sizeFutureViewport();futureModal.showModal();$('futureScroll').scrollTop=0;syncFutureMotion();startFutureColorCue();startFutureScroll();}
 function maybeFuture(){if($('modal').open||futureModal.open||new URL(location.href).searchParams.has('world')||futureHiddenUntil()>Date.now())return;openFuture();}
-function dismissFuture(){rememberFutureChoice();futureModal.close();}
+function dismissFuture(){stopFutureScroll();rememberFutureChoice();futureModal.close();}
 $('futureLink').onclick=openFuture;$('futureClose').onclick=dismissFuture;$('futureExplore').onclick=dismissFuture;$('futureShop').onclick=()=>{dismissFuture();$('shop').scrollIntoView({block:'start'});};
 futureModal.addEventListener('cancel',e=>{e.preventDefault();dismissFuture()});
-$('futureMotion').onclick=()=>{futurePaused=!futurePaused;syncFutureMotion()};function applyFutureColor(){touchFutureColorCue();if(!futureChosen){futureChosen=true;$('futureSlotText').textContent='당신의 색 · 미리보기';$('futureColorRow').dataset.chosen='true';$('futureColorTip').textContent='다른 색도 선택해 보세요'}drawFuture()} $('futureColor').addEventListener('input',applyFutureColor);$('futureColor').addEventListener('change',applyFutureColor);
-futureModal.addEventListener('close',()=>{stopFutureColorCue();if(futureRAF)cancelAnimationFrame(futureRAF);futureRAF=0;futureLast=0});
+$('futureMotion').onclick=()=>{stopFutureScroll();futurePaused=!futurePaused;syncFutureMotion()};function applyFutureColor(){touchFutureColorCue();if(!futureChosen){futureChosen=true;$('futureSlotText').textContent='당신의 색 · 미리보기';$('futureColorRow').dataset.chosen='true';$('futureColorTip').textContent='다른 색도 선택해 보세요'}drawFuture()} $('futureColor').addEventListener('input',applyFutureColor);$('futureColor').addEventListener('change',applyFutureColor);
+futureModal.addEventListener('close',()=>{stopFutureScroll();stopFutureColorCue();if(futureRAF)cancelAnimationFrame(futureRAF);futureRAF=0;futureLast=0});
 window.addEventListener('resize',()=>{if(futureModal.open)drawFuture()});document.addEventListener('visibilitychange',()=>{if(futureModal.open)syncFutureMotion()});
 
 maybeFuture();
