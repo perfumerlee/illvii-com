@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- ILLVII Small MVP v0.32 | schema 1 | WORLD PASS verification loading -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/illvii-pattern-yellow.svg" type="image/svg+xml"><title>ILLVII — A World of Your Own. | v0.32</title>
-<meta name="application-version" content="0.32">
+<!-- ILLVII Small MVP v0.33 | schema 1 | hash-free section navigation -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/illvii-pattern-yellow.svg" type="image/svg+xml"><title>ILLVII — A World of Your Own. | v0.33</title>
+<meta name="application-version" content="0.33">
 <script>let scannedWorldPass='';(()=>{const m=location.hash.match(/^#pass=([a-f0-9]{64})$/);if(m){scannedWorldPass=m[1];document.documentElement.classList.add('passIntroPending');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();</script>
 <link rel="canonical" href="https://illvii.com/">
 <link rel="image_src" href="https://illvii.com/assets/world-preview-v016.jpg">
@@ -229,8 +229,8 @@ header .navSegments .navItem:focus-visible{outline:2px solid #66766b;outline-off
   </div>
 </div>
 <script>const passIntroShownAt=performance.now();</script>
-<header><div class="head"><a class="logo labelLogo" href="#top" aria-label="ILLVII"><img src="./assets/illvii-label-logo.svg" alt="ILLVII" width="90" height="26"></a><nav class="nav navSegments" aria-label="메인 메뉴"><a id="archiveNav" class="navItem" href="#archive">월드 아카이브</a><a id="shopNav" class="navItem" href="#shop">향 경험하기</a><button type="button" class="navItem" id="createNav">월드패스</button><button type="button" class="navItem navService" id="deliveryBtn">배송확인</button></nav></div></header>
-<main class="wrap" id="top"><p id="demoNotice" class="notice" hidden>DEMO · 가상 데이터 및 가상 가격 / 실제 주문 및 저장 없음</p><section class="hero"><div><div class="micro">Independent Olfactory Project</div><h1>당신의 세계를<br>남겨주세요.</h1><p>향에서 시작되는 나만의 작은 공간.</p><div class="actions"><button class="primary" id="start">나의 세계 만들기 ↗</button><a href="#archive">다른 세계 둘러보기</a></div><button type="button" class="futureLink" id="futureLink">앞으로의 ILLVII 미리보기 ↗</button></div><div class="worldfield"><div class="fieldhead"><span class="micro">A WORLD OF YOUR OWN.</span><button type="button" id="motion" class="motionToggle" aria-label="세계 그래픽 정지" aria-pressed="false"><span class="motionIcon" aria-hidden="true">■</span><span class="motionText">정지</span></button></div><canvas id="field" aria-label="세계 그래픽. 아래 아카이브에서도 기록을 열람할 수 있습니다"></canvas><div class="fieldfoot"><span class="micro" id="worldCount">— WORLDS</span><span class="emptyhint">세계를 눌러보세요.</span></div></div></section>
+<header><div class="head"><a class="logo labelLogo" href="./" data-scroll-target="top" aria-label="ILLVII"><img src="./assets/illvii-label-logo.svg" alt="ILLVII" width="90" height="26"></a><nav class="nav navSegments" aria-label="메인 메뉴"><a id="archiveNav" class="navItem" href="./" data-scroll-target="archive">월드 아카이브</a><a id="shopNav" class="navItem" href="./" data-scroll-target="shop">향 경험하기</a><button type="button" class="navItem" id="createNav">월드패스</button><button type="button" class="navItem navService" id="deliveryBtn">배송확인</button></nav></div></header>
+<main class="wrap" id="top"><p id="demoNotice" class="notice" hidden>DEMO · 가상 데이터 및 가상 가격 / 실제 주문 및 저장 없음</p><section class="hero"><div><div class="micro">Independent Olfactory Project</div><h1>당신의 세계를<br>남겨주세요.</h1><p>향에서 시작되는 나만의 작은 공간.</p><div class="actions"><button class="primary" id="start">나의 세계 만들기 ↗</button><a href="./" data-scroll-target="archive">다른 세계 둘러보기</a></div><button type="button" class="futureLink" id="futureLink">앞으로의 ILLVII 미리보기 ↗</button></div><div class="worldfield"><div class="fieldhead"><span class="micro">A WORLD OF YOUR OWN.</span><button type="button" id="motion" class="motionToggle" aria-label="세계 그래픽 정지" aria-pressed="false"><span class="motionIcon" aria-hidden="true">■</span><span class="motionText">정지</span></button></div><canvas id="field" aria-label="세계 그래픽. 아래 아카이브에서도 기록을 열람할 수 있습니다"></canvas><div class="fieldfoot"><span class="micro" id="worldCount">— WORLDS</span><span class="emptyhint">세계를 눌러보세요.</span></div></div></section>
 <section class="section" id="archive"><div class="sectionHead"><div><div class="micro">01 / WORLD ARCHIVE</div><h2>저마다의 세계.</h2></div><button id="allWorlds">전체 보기 ↗</button></div><div id="archiveLoading" class="archiveLoading" role="status"><div class="archiveLoadTrack" aria-hidden="true"></div><p class="help">세계를 불러오는 중입니다.</p></div><div id="archiveList" class="archive" aria-busy="true"></div><div id="archiveSummary" class="archiveSummary" hidden><span id="archiveTotals" aria-live="polite"></span><nav id="archivePager" class="archivePager" aria-label="향 목록 페이지" hidden><button id="archivePrev" type="button" aria-label="이전 향 목록">←</button><span id="archivePageLabel" class="micro" aria-live="polite"></span><button id="archiveNext" type="button" aria-label="다음 향 목록">→</button></nav></div></section>
 <section class="section" id="guide">
 <div class="guideHeading"><div class="micro">02 / HOW IT WORKS</div><h2>하나의 향에서 시작해요.</h2><p class="guideLead">같은 향에서도, 저마다 다른 세계가 시작됩니다.</p></div>
@@ -399,7 +399,7 @@ header .navSegments .navItem:focus-visible{outline:2px solid #66766b;outline-off
 <script>
 // 새 WORLD 전용 Apps Script 웹앱의 /exec URL을 입력하세요. 기존 주문 API URL과 혼용하지 않습니다.
 const ORDER_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzLGeGg-Kmj7Tci9EgSbzFpG-anAEfoXbsLh2sELRshmGS-s92_8pz2K3z0r1-m-3bopA/exec';
-const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.32',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
+const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.33',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
 function randomId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}
 const demoStories=[['#A6B8A5','고요함','기억','숲','오래전에 걸었던 숲길이 생각났다. 다시 돌아가고 싶은 어느 날의 공기였다.'],['#D0AA96','햇살','온기','오후','햇살이 스며드는 오래된 방에서 잠시 시간을 잊어버린 듯한 느낌이었다.'],['#91A8BE','여행','새벽','자유','낯선 도시에서 맞이한 첫 아침의 차분하고 맑은 공기가 떠올랐다.'],['#B4A1C4','꿈','상상','밤','잠들기 직전에 떠오르는 희미한 기억처럼 조용히 사라지는 향이었다.'],['#D6C18A','빛','설렘','여름','어디론가 떠나고 싶은 날의 마음과 닮아 있어 한참을 머물고 싶었다.'],['#BE94A5','시간','꽃','그리움','오래도록 간직하고 싶은 순간을 작은 상자 속에 담아둔 듯한 기분이었다.']];
 const demoWorlds=demoStories.map((x,i)=>({id:'W-DEMO-'+String(i+1).padStart(3,'0'),no:i+1,scent:'2026-00'+(i%3+1),color:x[0],keywords:x.slice(1,4),story:x[4],seed:i+1,renderer:1,date:'2026-12-13'}));let home=null,cart=[],requestId=null,submitting=false,pass=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hit=[],time=0,last=0;const colors=demoWorlds.map(w=>w.color);
@@ -511,7 +511,7 @@ async function browse(scent=''){
       offset+=result.items.length;more.textContent='더 보기';more.hidden=!result.more;
       if(!offset){status.textContent=scent?'이 향의 첫 번째 세계를 남겨보세요.':'아직 기록된 세계가 없습니다. 첫 번째 세계를 남겨보세요.';
         if(!scent||home?.scents?.some(x=>x.id===scent&&x.active)){
-          const action=button('향 경험하기 ↗',()=>{close();if(scent&&!requestId&&!submitting){const single=home?.products?.find(p=>p.units===1&&eligibleProduct(p));if(single){$('product').value=single.id;renderChoices();const choice=$('scentChoices').querySelector('select');if(choice)choice.value=scent;}}$('shop').scrollIntoView({block:'start'});},'primary full archiveEmptyAction');root.append(action);
+          const action=button('향 경험하기 ↗',()=>{close();if(scent&&!requestId&&!submitting){const single=home?.products?.find(p=>p.units===1&&eligibleProduct(p));if(single){$('product').value=single.id;renderChoices();const choice=$('scentChoices').querySelector('select');if(choice)choice.value=scent;}}scrollSection_('shop');},'primary full archiveEmptyAction');root.append(action);
         }else status.textContent='아직 기록된 세계가 없습니다.';
       }
     }catch(e){if(!current())return;status.textContent='세계를 불러오지 못했습니다. 다시 시도해주세요.';status.classList.add('error');more.textContent='다시 불러오기';more.hidden=false;}
@@ -563,7 +563,7 @@ function makeWorldCard(w){
   return c;
 }
 function saveCard(w){const c=makeWorldCard(w),a=el('a');a.download=w.id+'.png';a.href=c.toDataURL('image/png');a.click()}
-function start(){let r=open('YOUR WORLD');heading(r,'나의 세계 만들기','향을 경험한 후 WORLD PASS로 자신의 세계를 남길 수 있어요.');r.append(button('향 경험하기',()=>{close();document.getElementById('shop').scrollIntoView()},'primary full'),el('p','이미 WORLD PASS가 있다면','help'),button('참여권 입력',passDialog,'full'))}function passDialog(prefill){let r=open('WORLD PASS');heading(r,'당신의 참여권','향과 함께 받은 참여코드를 입력해주세요.');let token=field(r,'WORLD PASS','password',64);token.autocomplete='off';if(typeof prefill==='string'&&/^[a-f0-9]{64}$/.test(prefill))token.value=prefill;if(demo)token.value='DEMO';let status=notice(r,''),b=button('참여권 확인',()=>{},'primary full');
+function start(){let r=open('YOUR WORLD');heading(r,'나의 세계 만들기','향을 경험한 후 WORLD PASS로 자신의 세계를 남길 수 있어요.');r.append(button('향 경험하기',()=>{close();scrollSection_('shop')},'primary full'),el('p','이미 WORLD PASS가 있다면','help'),button('참여권 입력',passDialog,'full'))}function passDialog(prefill){let r=open('WORLD PASS');heading(r,'당신의 참여권','향과 함께 받은 참여코드를 입력해주세요.');let token=field(r,'WORLD PASS','password',64);token.autocomplete='off';if(typeof prefill==='string'&&/^[a-f0-9]{64}$/.test(prefill))token.value=prefill;if(demo)token.value='DEMO';let status=notice(r,''),b=button('참여권 확인',()=>{},'primary full');
 status.setAttribute('role','status');status.setAttribute('aria-live','polite');r.append(b);
 asyncButton(b,async()=>{
   status.textContent='';status.classList.remove('error');
@@ -781,13 +781,33 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFutureS
 function openFuture(){if(futureModal.open||$('modal').open)return;$('futureHideDay').checked=false;sizeFutureViewport();futureModal.showModal();$('futureScroll').scrollTop=0;syncFutureMotion();startFutureColorCue();startFutureScroll();}
 function maybeFuture(){if($('modal').open||futureModal.open||new URL(location.href).searchParams.has('world')||futureHiddenUntil()>Date.now())return;openFuture();}
 function dismissFuture(){stopFutureScroll();rememberFutureChoice();futureModal.close();}
-$('futureLink').onclick=openFuture;$('futureClose').onclick=dismissFuture;$('futureExplore').onclick=dismissFuture;$('futureShop').onclick=()=>{dismissFuture();$('shop').scrollIntoView({block:'start'});};
+$('futureLink').onclick=openFuture;$('futureClose').onclick=dismissFuture;$('futureExplore').onclick=dismissFuture;$('futureShop').onclick=()=>{dismissFuture();scrollSection_('shop');};
 futureModal.addEventListener('cancel',e=>{e.preventDefault();dismissFuture()});
 $('futureMotion').onclick=()=>{stopFutureScroll();futurePaused=!futurePaused;syncFutureMotion()};function applyFutureColor(){touchFutureColorCue();if(!futureChosen){futureChosen=true;$('futureSlotText').textContent='당신의 색 · 미리보기';$('futureColorRow').dataset.chosen='true';$('futureColorTip').textContent='다른 색도 선택해 보세요'}drawFuture()} $('futureColor').addEventListener('input',applyFutureColor);$('futureColor').addEventListener('change',applyFutureColor);
 futureModal.addEventListener('close',()=>{stopFutureScroll();stopFutureColorCue();if(futureRAF)cancelAnimationFrame(futureRAF);futureRAF=0;futureLast=0});
 window.addEventListener('resize',()=>{if(futureModal.open)drawFuture()});document.addEventListener('visibilitychange',()=>{if(futureModal.open)syncFutureMotion()});
 
 // v0.31 — reflect the visible section or active customer dialog, without changing routes.
+// v0.33 — in-page movement without URL fragments; QR pass fragments remain private.
+function scrollSection_(id){
+  const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+  if(id==='top'){window.scrollTo({top:0,behavior});return;}
+  const target=$(id);if(!target)return;
+  const header=document.querySelector('header');
+  const offset=(header?header.getBoundingClientRect().height:0)+12;
+  window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset),behavior});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-scroll-target]');
+  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();scrollSection_(a.dataset.scrollTarget);
+});
+if(/^#(?:top|archive|shop|guide)$/.test(location.hash)){
+  const section=location.hash.slice(1);
+  try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  requestAnimationFrame(()=>scrollSection_(section));
+}
+
 function syncHeaderNav_(){
   const ids=['archiveNav','shopNav','createNav','deliveryBtn'];
   const modal=$('modal');let current='';
