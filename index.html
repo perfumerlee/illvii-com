@@ -1,8 +1,8 @@
 <!doctype html>
-<!-- ILLVII Small MVP v0.28 | schema 1 | WORLD PASS QR entry -->
+<!-- ILLVII Small MVP v0.29 | schema 1 | WORLD PASS QR intro -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/illvii-pattern-yellow.svg" type="image/svg+xml"><title>ILLVII — A World of Your Own.</title>
-<meta name="application-version" content="0.28">
-<script>let scannedWorldPass='';(()=>{const m=location.hash.match(/^#pass=([a-f0-9]{64})$/);if(m){scannedWorldPass=m[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();</script>
+<meta name="application-version" content="0.29">
+<script>let scannedWorldPass='';(()=>{const m=location.hash.match(/^#pass=([a-f0-9]{64})$/);if(m){scannedWorldPass=m[1];document.documentElement.classList.add('passIntroPending');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();</script>
 <link rel="canonical" href="https://illvii.com/">
 <link rel="image_src" href="https://illvii.com/assets/world-preview-v016.jpg">
 <meta name="description" content="향을 경험하고, 당신만의 색과 단어, 이야기를 남겨보세요.">
@@ -162,7 +162,47 @@ button.deliveryLookupBusy{display:flex;align-items:center;justify-content:center
 .futureMore:hover,.futureMore:focus-visible{color:var(--ink)}
 .futureMore[aria-hidden=true]{visibility:hidden;pointer-events:none}
 @media(max-width:360px){#futureModal .futureLabel{font-size:10px;letter-spacing:.04em;gap:4px}.futureMore{font-size:10px}.futureControls .futureActions button{font-size:11px;white-space:nowrap;padding-inline:4px}.futureArchiveHead strong{white-space:nowrap}.futureArchiveHead .micro{font-size:9px;letter-spacing:.06em;white-space:nowrap}}
+
+/* v0.29 — QR-only brand introduction */
+#passIntro{display:none}
+html.passIntroPending{overflow:hidden;background:var(--bg)}
+html.passIntroPending body{overflow:hidden}
+html.passIntroPending #passIntro{display:flex;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);text-align:center;padding:24px;overscroll-behavior:contain;transition:opacity .35s ease}
+html.passIntroPending body>:not(#passIntro):not(script){visibility:hidden}
+#passIntro.passIntroLeaving{opacity:0;pointer-events:none}
+.passIntroContent{width:min(100%,340px);display:flex;flex-direction:column;align-items:center}
+.passIntroLogo{width:124px;height:auto;display:block;animation:passIntroRise .8s ease both}
+.passIntroOrbit{position:relative;width:112px;height:112px;margin:30px 0;animation:passIntroRise .9s .2s ease both}
+.passIntroRing{position:absolute;inset:0;border:1px solid #cecdc5;border-radius:50%}
+.passIntroRingInner{inset:13px;border-color:#dedcd4}
+.passIntroSpin{position:absolute;inset:0;animation:passIntroSpin 4s linear infinite}
+.passIntroDot{position:absolute;left:52px;top:-3px;background:#74766f;width:8px;height:8px;border-radius:50%}
+.passIntroCore{position:absolute;inset:30px;border-radius:50%;background:#d7d6cd;animation:passIntroBreathe 2s ease-in-out infinite}
+.passIntroTag{font-size:18px;letter-spacing:.02em;margin:0;animation:passIntroRise .8s .55s ease both}
+.passIntroMessage{font-size:13px;color:var(--muted);margin:12px 0 0;animation:passIntroRise .8s .85s ease both}
+.passIntroTrack{width:96px;height:2px;background:var(--line);overflow:hidden;margin-top:24px}
+.passIntroTrack:after{content:'';display:block;width:35%;height:100%;background:#83857c;animation:passIntroTrack 1.8s ease-in-out infinite}
+#passIntroRetry{margin-top:18px}
+#passIntro.passIntroError .passIntroSpin,#passIntro.passIntroError .passIntroCore,#passIntro.passIntroError .passIntroTrack:after{animation-play-state:paused}
+#passIntro.passIntroError .passIntroTrack{visibility:hidden}
+@keyframes passIntroRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes passIntroSpin{to{transform:rotate(360deg)}}
+@keyframes passIntroBreathe{50%{transform:scale(1.12);opacity:.65}}
+@keyframes passIntroTrack{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){#passIntro,.passIntroContent *,.passIntroTrack:after{animation:none!important;transition:none!important}}
 </style></head><body>
+<div id="passIntro" role="region" aria-label="WORLD PASS 준비">
+  <div class="passIntroContent">
+    <img class="passIntroLogo" src="./assets/illvii-label-logo.svg" alt="ILLVII" width="124" height="36">
+    <div class="passIntroOrbit" aria-hidden="true"><div class="passIntroRing"></div><div class="passIntroRing passIntroRingInner"></div><div class="passIntroSpin"><div class="passIntroDot"></div></div><div class="passIntroCore"></div></div>
+    <p class="passIntroTag">A World of Your Own.</p>
+    <p id="passIntroMessage" class="passIntroMessage" role="status" aria-live="polite">당신의 세계를 준비하고 있어요.</p>
+    <div class="passIntroTrack" aria-hidden="true"></div>
+    <button id="passIntroRetry" class="primary" type="button" hidden>다시 연결하기</button>
+    <button id="passIntroExit" type="button" hidden style="margin-top:8px">홈으로 이동</button>
+  </div>
+</div>
+<script>const passIntroShownAt=performance.now();</script>
 <header><div class="head"><a class="logo labelLogo" href="#top" aria-label="ILLVII"><img src="./assets/illvii-label-logo.svg" alt="ILLVII" width="90" height="26"></a><nav class="nav" aria-label="메인 메뉴"><a href="#archive">WORLD</a><a href="#shop">향 경험하기</a><button id="deliveryBtn">배송확인</button><button id="createNav">PASS</button></nav></div></header>
 <main class="wrap" id="top"><p id="demoNotice" class="notice" hidden>DEMO · 가상 데이터 및 가상 가격 / 실제 주문 및 저장 없음</p><section class="hero"><div><div class="micro">Independent Olfactory Project</div><h1>당신의 세계를<br>남겨주세요.</h1><p>향에서 시작되는 나만의 작은 공간.</p><div class="actions"><button class="primary" id="start">나의 세계 만들기 ↗</button><a href="#archive">다른 세계 둘러보기</a></div><button type="button" class="futureLink" id="futureLink">앞으로의 ILLVII 미리보기 ↗</button></div><div class="worldfield"><div class="fieldhead"><span class="micro">A WORLD OF YOUR OWN.</span><button type="button" id="motion" class="motionToggle" aria-label="세계 그래픽 정지" aria-pressed="false"><span class="motionIcon" aria-hidden="true">■</span><span class="motionText">정지</span></button></div><canvas id="field" aria-label="세계 그래픽. 아래 아카이브에서도 기록을 열람할 수 있습니다"></canvas><div class="fieldfoot"><span class="micro" id="worldCount">— WORLDS</span><span class="emptyhint">세계를 눌러보세요.</span></div></div></section>
 <section class="section" id="archive"><div class="sectionHead"><div><div class="micro">01 / WORLD ARCHIVE</div><h2>저마다의 세계.</h2></div><button id="allWorlds">전체 보기 ↗</button></div><div id="archiveLoading" class="archiveLoading" role="status"><div class="archiveLoadTrack" aria-hidden="true"></div><p class="help">세계를 불러오는 중입니다.</p></div><div id="archiveList" class="archive" aria-busy="true"></div><div id="archiveSummary" class="archiveSummary" hidden><span id="archiveTotals" aria-live="polite"></span><nav id="archivePager" class="archivePager" aria-label="향 목록 페이지" hidden><button id="archivePrev" type="button" aria-label="이전 향 목록">←</button><span id="archivePageLabel" class="micro" aria-live="polite"></span><button id="archiveNext" type="button" aria-label="다음 향 목록">→</button></nav></div></section>
@@ -327,7 +367,7 @@ button.deliveryLookupBusy{display:flex;align-items:center;justify-content:center
 <script>
 // 새 WORLD 전용 Apps Script 웹앱의 /exec URL을 입력하세요. 기존 주문 API URL과 혼용하지 않습니다.
 const ORDER_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzLGeGg-Kmj7Tci9EgSbzFpG-anAEfoXbsLh2sELRshmGS-s92_8pz2K3z0r1-m-3bopA/exec';
-const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.28',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
+const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.29',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
 function randomId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}
 const demoStories=[['#A6B8A5','고요함','기억','숲','오래전에 걸었던 숲길이 생각났다. 다시 돌아가고 싶은 어느 날의 공기였다.'],['#D0AA96','햇살','온기','오후','햇살이 스며드는 오래된 방에서 잠시 시간을 잊어버린 듯한 느낌이었다.'],['#91A8BE','여행','새벽','자유','낯선 도시에서 맞이한 첫 아침의 차분하고 맑은 공기가 떠올랐다.'],['#B4A1C4','꿈','상상','밤','잠들기 직전에 떠오르는 희미한 기억처럼 조용히 사라지는 향이었다.'],['#D6C18A','빛','설렘','여름','어디론가 떠나고 싶은 날의 마음과 닮아 있어 한참을 머물고 싶었다.'],['#BE94A5','시간','꽃','그리움','오래도록 간직하고 싶은 순간을 작은 상자 속에 담아둔 듯한 기분이었다.']];
 const demoWorlds=demoStories.map((x,i)=>({id:'W-DEMO-'+String(i+1).padStart(3,'0'),no:i+1,scent:'2026-00'+(i%3+1),color:x[0],keywords:x.slice(1,4),story:x[4],seed:i+1,renderer:1,date:'2026-12-13'}));let home=null,cart=[],requestId=null,submitting=false,pass=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hit=[],time=0,last=0;const colors=demoWorlds.map(w=>w.color);
@@ -698,6 +738,27 @@ $('futureMotion').onclick=()=>{stopFutureScroll();futurePaused=!futurePaused;syn
 futureModal.addEventListener('close',()=>{stopFutureScroll();stopFutureColorCue();if(futureRAF)cancelAnimationFrame(futureRAF);futureRAF=0;futureLast=0});
 window.addEventListener('resize',()=>{if(futureModal.open)drawFuture()});document.addEventListener('visibilitychange',()=>{if(futureModal.open)syncFutureMotion()});
 
-if(!scannedWorldPass)maybeFuture();
-load().then(async()=>{if(!demo&&scannedWorldPass){const code=scannedWorldPass;scannedWorldPass='';passDialog(code);return;}if(!demo&&home){const id=new URL(location.href).searchParams.get('world');if(id&&/^W-[a-f0-9]{32}$/.test(id)){try{showWorld(await rpc('getWorld',id))}catch(e){const r=open('WORLD');heading(r,'해당 세계를 열람할 수 없습니다.','공개 상태 또는 주소를 확인해주세요.')}}}});
+async function runPassIntro_(){
+  const panel=$('passIntro'),message=$('passIntroMessage'),retry=$('passIntroRetry'),exit=$('passIntroExit');
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const minimum=3000,fade=matchMedia('(prefers-reduced-motion: reduce)').matches?0:350;
+  let running=false,finished=false;
+  function revealHome(){document.documentElement.classList.remove('passIntroPending');}
+  async function attempt(){
+    if(running||finished)return;running=true;
+    panel.classList.remove('passIntroError');retry.hidden=true;exit.hidden=true;message.textContent='당신의 세계를 준비하고 있어요.';
+    try{await Promise.all([load(),wait(Math.max(0,minimum-fade-(performance.now()-passIntroShownAt)))]);}
+    catch(e){/* Render the same retry state as a failed home request. */}
+    if(!home){running=false;panel.classList.add('passIntroError');message.textContent='연결이 원활하지 않아요. 다시 연결해 주세요.';retry.hidden=false;exit.hidden=false;retry.focus();return;}
+    finished=true;panel.classList.add('passIntroLeaving');await wait(fade);
+    const code=scannedWorldPass;scannedWorldPass='';revealHome();passDialog(code);
+  }
+  retry.onclick=attempt;
+  exit.onclick=()=>{if(running||finished)return;finished=true;scannedWorldPass='';revealHome();};
+  await attempt();
+}
+if(!demo&&scannedWorldPass){void runPassIntro_();}
+else{document.documentElement.classList.remove('passIntroPending');maybeFuture();
+load().then(async()=>{if(!demo&&home){const id=new URL(location.href).searchParams.get('world');if(id&&/^W-[a-f0-9]{32}$/.test(id)){try{showWorld(await rpc('getWorld',id))}catch(e){const r=open('WORLD');heading(r,'해당 세계를 열람할 수 없습니다.','공개 상태 또는 주소를 확인해주세요.')}}}});}
+
 </script></body></html>
