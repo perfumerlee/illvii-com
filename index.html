@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- ILLVII Small MVP v0.47 | schema 1 | Project 001 / 100 memories -->
+<!-- ILLVII Small MVP v0.48 | schema 1 | Project 001 / 100 memories -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/illvii-pattern-yellow.svg" type="image/svg+xml"><title>ILLVII — A World of Your Own.</title>
-<meta name="application-version" content="0.47">
+<meta name="application-version" content="0.48">
 <script>let scannedWorldPass='';(()=>{const m=location.hash.match(/^#pass=([a-f0-9]{64})$/);if(m){scannedWorldPass=m[1];document.documentElement.classList.add('passIntroPending');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();</script>
 <script>
 let linkedDeliveryCode='';
@@ -345,6 +345,25 @@ header .mobileCartBtn{display:none}
 #scentChoices .choiceLabel{margin:0 0 8px}
 @media(max-width:780px){.purchasePair{grid-template-columns:1fr;gap:16px}.buyBlock{padding:18px}.buyBlock h3{margin-top:12px}.buyBlock h3+p{margin-bottom:14px;font-size:13px}.fixedBottle{min-height:0;gap:14px;padding:12px 0}.memoryPrint{min-height:84px}.fixedBottle span{font-size:12px;margin-bottom:6px}.buyRow{margin-top:14px;grid-template-columns:74px minmax(0,1fr);gap:8px}.buyRow button{font-size:13px}.numberGrid{grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:4px}}
 </style>
+<style>
+.starterBox{display:grid;grid-template-columns:minmax(0,44%) 1fr;align-items:center;background:white;border:1px solid var(--line);margin:0 0 20px;gap:clamp(22px,5vw,68px);overflow:hidden;border-radius:6px;word-break:keep-all}
+.starterArt{background:#efeee9;align-self:stretch;display:grid;place-items:center}
+.starterArt img{width:100%;height:100%;object-fit:contain;max-height:320px}
+.starterBox>div+div{padding:30px 24px 30px 0}
+.starterBox h3{font-weight:600;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.055em;line-height:1.35;margin:14px 0}
+.starterBox p{font-size:14px;line-height:1.75}
+.starterBox small{display:block;color:#615e56;margin-top:9px;font-size:12px}
+.starterBox button,#specialAdd,#cartLink{min-height:48px;font-weight:600}
+#specialAdd{background:#884126;color:white;width:100%;margin-top:16px}
+.starterBox .message:empty,.shipPicker:empty{display:none}
+.shipPicker{padding:14px 0;font-size:14px}
+.shipPicker button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;padding:12px 10px;font-size:13px;flex-wrap:wrap}
+.shipPicker button[aria-pressed=true]{background:#292a27;color:white}
+.shipPicker button[aria-pressed=true] span:before{content:'✓ '}
+#jumpCart:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:10px;background:#e9ece4;padding:16px;border-radius:6px;margin-bottom:18px;flex-wrap:wrap}
+#combineNote{font-size:13px}
+@media(max-width:700px){.starterBox{grid-template-columns:1fr;gap:0}.starterArt img{height:180px}.starterBox>div+div{padding:20px}.starterBox button,#cartLink{width:100%}.starterBox h3{margin-top:10px}.shipPicker button{font-size:12px}}
+</style>
 </head><body>
 <div id="passIntro" role="region" aria-label="WORLD PASS 준비">
   <div class="passIntroContent">
@@ -386,17 +405,26 @@ header .mobileCartBtn{display:none}
 <article class="guideCard guideCreate"><div class="guideMeta"><span class="micro">02 / CREATE</span><span class="guideIndex">02</span></div><div class="guideArt" aria-hidden="true"><svg viewBox="0 0 240 112" fill="none"><g stroke="currentColor" stroke-width=".9"><circle cx="120" cy="56" r="40"/><ellipse cx="120" cy="56" rx="69" ry="23" transform="rotate(-26 120 56)"/><ellipse cx="120" cy="56" rx="64" ry="25" transform="rotate(26 120 56)" opacity=".5"/><circle cx="120" cy="56" r="21" fill="currentColor" fill-opacity=".10"/><circle cx="120" cy="56" r="4" fill="currentColor"/><circle cx="178" cy="26" r="3" fill="currentColor"/></g></svg></div><h3>기억을 남기고</h3><p>색 하나와 세 단어, 짧은 이야기로 첫인상을 남겨요.</p><button id="passBtn" class="primary guidePass" type="button"><span>WORLD PASS가 있어요</span><span aria-hidden="true">↗</span></button></article>
 <article class="guideCard"><div class="guideMeta"><span class="micro">03 / DISCOVER</span><span class="guideIndex">03</span></div><div class="guideArt" aria-hidden="true"><svg viewBox="0 0 240 112" fill="none"><g stroke="currentColor" stroke-width=".9"><rect x="88" y="16" width="66" height="83" rx="2" transform="rotate(8 121 57.5)" opacity=".45"/><rect x="85" y="13" width="66" height="83" rx="2" fill="#f7f6f2"/><circle cx="118" cy="43" r="16"/><ellipse cx="118" cy="43" rx="24" ry="8" transform="rotate(-25 118 43)"/><path d="M99 72h38M99 78h28M99 84h17" opacity=".65"/></g></svg></div><h3>함께 읽어요</h3><p>같은 향을 맡은 사람들이 어떤 장면을 떠올렸는지 만나보세요.</p></article>
 </div></section>
-<section class="section" id="shop"><div class="sectionHead"><div><div class="micro">03 / EXPERIENCE SHOP</div><h2>향 경험하기.</h2><p class="muted">006 한 병은 특별구매에서, 다른 향과 세트는 일반구매에서 골라주세요.</p></div></div><div id="shopNotice" class="notice" hidden></div><div class="purchasePair">
+<section class="section" id="shop"><div class="sectionHead"><div><div class="micro">03 / EXPERIENCE SHOP</div><h2>향 경험하기.</h2><p class="muted">처음이라면 5종 세트로, 원하는 향이 있다면 한 병부터 만나보세요.</p></div></div><div id="shopNotice" class="notice" hidden></div><article class="starterBox">
+<div class="starterArt" aria-hidden="true"><img src="./assets/illvii-blind-scent-5ml-set.webp" alt="" onerror="this.hidden=true"></div>
+<div><div class="micro">DISCOVERY SET &nbsp; / &nbsp; 처음이라면</div>
+<h3>다섯 가지 향으로 시작해 보세요.</h3>
+<p>2026-001부터 005까지 한 병씩 담았어요.<br>5mL × 5병 · WORLD PASS 5장</p>
+<button class="primary" type="button" id="discoveryAdd" disabled>세트 불러오는 중</button>
+<small id="discoveryPrice"></small><p class="message" role="status" id="discoveryMsg"></p></div>
+</article>
+<div class="purchasePair">
+
 <section id="specialOrder" class="buyBlock">
-<div class="buyKicker">특별구매 <span>PROJECT 001</span></div>
+<div class="buyKicker">프로젝트 참여 <span>PROJECT 001</span></div>
 <h3>100개의 기억</h3>
-<p>같은 향을 맡고 서로의 기억을 나누는 프로젝트예요.</p>
+<p>향을 맡고 떠오른 장면을 WORLD PASS로 남겨주세요.</p>
 <div class="fixedBottle">
 <div class="memoryPrint" aria-hidden="true"></div>
 <div><strong>2026-006</strong><span>5mL 한 병 · WORLD PASS 포함</span><b id="specialPrice">가격 확인 중</b></div>
 </div>
-<div class="buyRow"><label>수량 (병)<input id="specialQty" type="number" min="1" max="20" value="1" disabled></label>
-<button id="specialAdd" type="button" disabled>006 담기</button></div>
+<p class="help">연락처당 한 번, 한 병만 신청할 수 있어요. 일반 상품과 함께 신청하면 한 상자로 배송됩니다.</p>
+<button id="specialAdd" type="button" disabled>참여 준비 중</button>
 <p class="message" id="specialMessage" role="status"></p>
 </section>
 <section id="regularOrder" class="buyBlock">
@@ -411,7 +439,7 @@ header .mobileCartBtn{display:none}
 <p class="message" id="cartMessage" role="status"></p>
 </section>
 </div>
-<div class="shop"><div class="panel"><form id="orderForm"><div id="shippingFields">        <div class="checkout-section" id="customerStep">
+<div id="jumpCart" hidden><span id="combineNote"></span><button class="primary" id="cartLink" type="button">주문 내역 확인</button></div><div class="shop"><div class="panel"><form id="orderForm"><div id="shippingFields">        <div class="checkout-section" id="customerStep">
           <div class="section-title"><span class="num">1</span> 주문자 정보</div>
           <div class="form-row">
             <div class="field">
@@ -513,7 +541,7 @@ header .mobileCartBtn{display:none}
             </label>
           </div>
         </div>
-</div></form></div><div class="panel orderSummaryPanel" id="orderSummaryPanel"><h3>주문요약</h3><div id="cartList"></div><div class="progress"><div id="progress"></div></div><p class="help" id="freeText"></p><div class="totalrow"><span>상품금액</span><strong id="sub">0원</strong></div><div class="totalrow"><span>배송비</span><strong id="ship">0원</strong></div><div class="totalrow final"><span>총 주문금액</span><strong id="total">0원</strong></div><button class="primary full" id="orderBtn" disabled type="submit" form="orderForm">주문 접수하기</button><p class="message" id="orderMessage" role="status"></p><p class="help">주문 저장 완료 후 계좌이체 안내가 표시됩니다.</p></div></div></section>
+</div></form></div><div class="panel orderSummaryPanel" id="orderSummaryPanel"><h3>주문요약</h3><div id="cartList"></div><div class="shipPicker" id="shipPick"></div><div class="progress"><div id="progress"></div></div><p class="help" id="freeText"></p><div class="totalrow"><span>상품금액</span><strong id="sub">0원</strong></div><div class="totalrow"><span>배송비</span><strong id="ship">0원</strong></div><div class="totalrow final"><span>총 주문금액</span><strong id="total">0원</strong></div><button class="primary full" id="orderBtn" disabled type="submit" form="orderForm">주문 접수하기</button><p class="message" id="orderMessage" role="status"></p><p class="help">주문 저장 완료 후 계좌이체 안내가 표시됩니다.</p></div></div></section>
 <footer class="shop-footer" aria-label="쇼핑몰 기본 정보">
       <div class="shop-footer-inner">
         <div class="shop-footer-head">
@@ -583,17 +611,17 @@ header .mobileCartBtn{display:none}
 <script>
 // 새 WORLD 전용 Apps Script 웹앱의 /exec URL을 입력하세요. 기존 주문 API URL과 혼용하지 않습니다.
 const ORDER_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzLGeGg-Kmj7Tci9EgSbzFpG-anAEfoXbsLh2sELRshmGS-s92_8pz2K3z0r1-m-3bopA/exec';
-const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.47',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
+const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.48',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
 function randomId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}
 const demoStories=[['#A6B8A5','고요함','기억','숲','오래전에 걸었던 숲길이 생각났다. 다시 돌아가고 싶은 어느 날의 공기였다.'],['#D0AA96','햇살','온기','오후','햇살이 스며드는 오래된 방에서 잠시 시간을 잊어버린 듯한 느낌이었다.'],['#91A8BE','여행','새벽','자유','낯선 도시에서 맞이한 첫 아침의 차분하고 맑은 공기가 떠올랐다.'],['#B4A1C4','꿈','상상','밤','잠들기 직전에 떠오르는 희미한 기억처럼 조용히 사라지는 향이었다.'],['#D6C18A','빛','설렘','여름','어디론가 떠나고 싶은 날의 마음과 닮아 있어 한참을 머물고 싶었다.'],['#BE94A5','시간','꽃','그리움','오래도록 간직하고 싶은 순간을 작은 상자 속에 담아둔 듯한 기분이었다.']];
 const demoWorlds=demoStories.map((x,i)=>({id:'W-DEMO-'+String(i+1).padStart(3,'0'),no:i+1,scent:'2026-00'+(i%3+1),color:x[0],keywords:x.slice(1,4),story:x[4],seed:i+1,renderer:1,date:'2026-12-13'}));let home=null,cart=[],requestId=null,submitting=false,pass=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hit=[],time=0,last=0;const colors=demoWorlds.map(w=>w.color);
-const demoHome=()=>({cashReceiptEnabled:true,open:true,worldOpen:true,shipping:3000,free:30000,policyVersion:'demo',orderPolicy:'체험용 안내입니다. 실제 주문이나 개인정보 전송은 이루어지지 않습니다.',worldPolicy:'체험용 안내입니다. 실제 기록은 공개되지 않으며 새로고침 시 사라집니다.',bank:'체험용 — 입금하지 마세요.',scents:[1,2,3,4,5,6].map(i=>({id:'2026-00'+i,active:true})),products:[{id:'P001',label:'5ml',units:1,volume:5,rule:'any',price:1000},{id:'P002',label:'5ml × 2',units:2,volume:5,rule:'same',price:2000},{id:'P003',label:'5ml × 3',units:3,volume:5,rule:'distinct',price:3000},{id:'P004',label:'5ml × 5',units:5,volume:5,rule:'distinct',price:5000},{id:'P005',label:'15ml',units:1,volume:15,rule:'any',price:6000},{id:'P006',label:'30ml',units:1,volume:30,rule:'any',price:10000}],count:demoWorlds.length,recent:demoWorlds.slice(-12),archive:[1,2,3,4,5,6].map(i=>({id:'2026-00'+i,count:demoWorlds.filter(w=>w.scent==='2026-00'+i).length,colors:demoWorlds.filter(w=>w.scent==='2026-00'+i).map(w=>w.color)}))});
+const demoHome=()=>({memory006:true,cashReceiptEnabled:true,open:true,worldOpen:true,shipping:3000,free:30000,policyVersion:'demo',orderPolicy:'체험용 안내입니다. 실제 주문이나 개인정보 전송은 이루어지지 않습니다.',worldPolicy:'체험용 안내입니다. 실제 기록은 공개되지 않으며 새로고침 시 사라집니다.',bank:'체험용 — 입금하지 마세요.',scents:[1,2,3,4,5,6].map(i=>({id:'2026-00'+i,active:true})),products:[{id:'P001',label:'5ml',units:1,volume:5,rule:'any',price:1000},{id:'P002',label:'5ml × 2',units:2,volume:5,rule:'same',price:2000},{id:'P003',label:'5ml × 3',units:3,volume:5,rule:'distinct',price:3000},{id:'P004',label:'5ml × 5',units:5,volume:5,rule:'distinct',price:5000},{id:'P005',label:'15ml',units:1,volume:15,rule:'any',price:6000},{id:'P006',label:'30ml',units:1,volume:30,rule:'any',price:10000}],count:demoWorlds.length,recent:demoWorlds.slice(-12),archive:[1,2,3,4,5,6].map(i=>({id:'2026-00'+i,count:demoWorlds.filter(w=>w.scent==='2026-00'+i).length,colors:demoWorlds.filter(w=>w.scent==='2026-00'+i).map(w=>w.color)}))});
 function rpc(name,...args){if(demo){return Promise.resolve().then(()=>{if(name==='getHome')return demoHome();if(name==='getWorld'){let w=demoWorlds.find(w=>w.id===args[0]);if(!w)throw Error('기록이 없습니다.');return w}if(name==='listWorlds'){let a=demoWorlds.filter(w=>!args[0]||w.scent===args[0]);return {items:a.slice(args[1],args[1]+20),more:args[1]+20<a.length}}if(name==='checkPass'){if(args[0]!=='DEMO')throw Error('체험용 코드 DEMO를 입력하세요.');return {scent:'2026-006',used:false}}if(name==='submitWorld'){let p=args[0],w={id:'W-DEMO-'+randomId().slice(0,8),no:demoWorlds.length+1,scent:'2026-006',color:p.color,keywords:p.keywords,story:p.story,seed:731,renderer:1,date:new Date().toISOString()};demoWorlds.push(w);return {world:w,status:'demo'}}if(name==='lookupDelivery')return {status:'shipped',payment:'paid',tracking:'',cashReceipt:{type:'personal',status:'issued',issuedDate:'2026-12-17'}};if(name==='submitOrder')return {id:'DEMO-ORDER',amount:totals().total,deliveryCode:'K7M4P9Q2',bank:'체험용 은행 000-000-000000 / 체험용 — 실제 입금 금지',cashReceipt:{type:args[0]?.cashReceipt?.type||'none',status:'unpaid'}};throw Error('지원하지 않는 기능')})}return remoteRpc(name,args);}
 async function remoteRpc(action,args){
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(ORDER_WEB_APP_URL))throw Error('서버 연결 주소가 아직 설정되지 않았습니다.');
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),35000);
   let r;try{const response=await fetch(ORDER_WEB_APP_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({protocol:'illvii-world-v1',action,args}),signal:ctrl.signal,referrerPolicy:'no-referrer'});if(!response.ok)throw Error('HTTP');r=await response.json();}catch(e){throw Error('서버 응답을 확인하지 못했습니다. 같은 요청으로 다시 시도하거나 운영자에게 문의해주세요.');}finally{clearTimeout(timer);}
-  if(r?.protocol==='illvii-world-v1'&&r.ok===false&&r.code==='PRICE_CHANGED'&&action==='submitOrder'){const error=Error(r.error||'상품가격이 변경되었습니다.');error.code=r.code;error.quote=r.quote;throw error;}
+  if(r?.protocol==='illvii-world-v1'&&r.ok===false&&['PRICE_CHANGED','PROJECT_DUPLICATE'].includes(r.code)&&action==='submitOrder'){const error=Error(r.error||'상품가격이 변경되었습니다.');error.code=r.code;error.quote=r.quote;throw error;}
   if(!r||r.protocol!=='illvii-world-v1'||r.ok!==true||!Object.prototype.hasOwnProperty.call(r,'data'))throw Error(r?.protocol==='illvii-world-v1'&&r?.error?r.error:'서버 응답 오류');return r.data;
 }
 function el(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}function button(text,fn,cls){let b=el('button',text,cls);b.type='button';b.onclick=fn;return b}function msg(id,t,err=false){$(id).textContent=t;$(id).classList.toggle('error',err)}function open(label){$('dialogLabel').textContent=label;$('dialogBody').replaceChildren();if(!$('modal').open)$('modal').showModal();return $('dialogBody')}function close(){$('modal').close()}$('close').onclick=close;
@@ -649,6 +677,66 @@ function scentMark(id,animated=false){
 function emptyLabelOrbit(g,x,y,r,t){const rx=r*1.46,ry=r*.29,rot=-.228;g.save();g.translate(x,y);g.rotate(rot);g.beginPath();g.ellipse(0,0,rx,ry,0,0,TAU);g.strokeStyle='#696a6588';g.lineWidth=.7;g.stroke();const a=t*TAU/12-.35;circle(g,Math.cos(a)*rx,Math.sin(a)*ry,1.9,'#696a65');g.restore()}
 
 const editionId='2026-006';
+const projectSku='PRJ006', discoveryIds=['2026-001','2026-002','2026-003','2026-004','2026-005'];
+const isProject=line=>line.productId===projectSku;
+const projectReady=()=>home?.open&&home.memory006===true&&activeScents().includes(editionId);
+const projectItem={id:projectSku,label:'프로젝트 006',volume:5,price:0,units:1,rule:'any'};
+function discovery(){
+ const p=home?.products?.find(isDiscovery);
+ return home?.open&&p&&!productReason(p)&&discoveryIds.every(id=>activeScents().includes(id))?p:null;
+}
+let shipment='both';
+function bothKinds(){return cart.some(isProject)&&cart.some(x=>!isProject(x))}
+function currentLines(){
+ if(!bothKinds()||shipment==='both')return cart;
+ return cart.filter(x=>isProject(x)===(shipment==='project'));
+}
+function totals(lines=currentLines()){
+ const subtotal=lines.reduce((a,l)=>a+l.price*l.quantity,0);
+ const shipping=lines.length&&subtotal<(home?.free??30000)?(home?.shipping??3000):0;
+ return {subtotal,shipping,total:subtotal+shipping};
+}
+function shipPicker(root){
+ root.replaceChildren();
+ if(!bothKinds()){shipment='both';return}
+ const reg=totals(cart.filter(x=>!isProject(x))),pro=totals(cart.filter(isProject)),all=totals(cart);
+ root.append(el('strong','이번에 주문할 구성'));
+ for(const [id,title,t] of [['both','함께 받기 · 합배송',all],['project','프로젝트만 신청',pro],['regular','일반 상품만 주문',reg]]){
+  const b=button('',()=>{if(submitting||requestId)return;shipment=id;renderCart()});
+  b.append(el('span',title),el('b',money(t.total)));
+  b.setAttribute('aria-pressed',String(shipment===id));b.disabled=submitting||!!requestId;root.append(b);
+ }
+ root.append(el('p',shipment==='both'?'한 주소로 한 번에 보내요. 배송비 '+money(reg.total+pro.total-all.total)+' 절약':'선택하지 않은 상품은 장바구니에 남아요. 따로 주문하면 배송비가 각각 계산돼요.','help'));
+}
+function removeLine(i){
+ if(submitting||requestId)return;
+ cart.splice(i,1);for(const k of ['cartMessage','specialMessage','discoveryMsg'])msg(k,'');renderCart();
+}
+function cartRows(r){
+ r.replaceChildren();
+ if(!cart.length)r.append(el('p','장바구니가 비어 있습니다.','muted'));
+ const payable=currentLines();
+ cart.forEach((l,i)=>{
+  const row=el('div',undefined,'cartrow'),info=el('div'),later=!payable.includes(l);
+  info.append(el('strong',(later?'[다음 주문] ':'')+l.label+' × '+l.quantity),el('span',l.scents.join(' / '),'help'),el('span',isProject(l)?'참여비 0원':money(l.price*l.quantity)));
+  const remove=button('삭제',()=>removeLine(i));remove.disabled=!!requestId||submitting;remove.setAttribute('aria-label',l.label+' 삭제');row.append(info,remove);r.append(row)
+ });
+}
+function updatePacks(){
+ const p=discovery(),locked=!!requestId||submitting,joined=cart.some(isProject);
+ $('discoveryAdd').disabled=locked||!p;
+ $('discoveryAdd').textContent=p?'5종 세트 담기 · '+money(p.price):'세트 준비 중';
+ $('discoveryPrice').textContent=p?'단독 주문 시 배송비 포함 '+money(totals([{price:p.price,quantity:1}]).total):'판매 중인 향을 아래에서 직접 선택할 수 있어요.';
+ $('specialAdd').disabled=locked||joined||!projectReady();
+ $('specialAdd').textContent=joined?'신청 목록에 담았어요':projectReady()?'프로젝트 참여하기':'참여 준비 중';
+ $('specialPrice').textContent=projectReady()?'참여비 0원 · 단독 배송비 '+money(totals([{price:0,quantity:1}]).shipping):'무료 참여 준비 중';
+ $('jumpCart').hidden=!cart.length;
+ $('cartLink').textContent='주문 내역 확인 · '+money(totals().total)+' ↗';
+ $('combineNote').textContent=bothKinds()?(shipment==='both'?'합배송 선택됨 · 배송지 한 번 입력':'개별 주문 선택됨'):'배송비 포함 예상 금액';
+}
+$('cartLink').onclick=()=>renderMobileCart_(open('CART'));
+$('discoveryAdd').onclick=()=>{const p=discovery();if(p)putInCart(false,p)};
+
 function sampleFor(id){
   return home?.open && activeScents().includes(id) && home.products.find(p=>p.units===1&&Number(p.volume)===5&&!productReason(p));
 }
@@ -669,10 +757,9 @@ function renderEdition(){
   $('memoryRead').textContent=count?'2026-006 기억 읽기':'아카이브 보기';
   $('memoryRead').onclick=()=>count?browse(editionId):scrollSection_('archive');
   $('start').disabled=false;
-  $('start').textContent=p?'2026-006 특별구매 ↗':home?'다른 구성 보기 ↗':'다시 연결하기';
-  $('start').onclick=()=>home?chooseMemory(editionId):load();
-  const ship=p?(p.price>=(home.free??30000)?0:Number(home.shipping??3000)):0;
-  $('campaignPrice').textContent=p?'5mL · WORLD PASS 포함 · '+money(p.price)+' + 배송비 '+money(ship)+' · 한 병 주문 시 '+money(p.price+ship):home?'현재 2026-006 단품은 주문할 수 없어요.':'주문 정보를 불러오지 못했어요.';
+  $('start').textContent=projectReady()?'006 프로젝트 참여하기 ↗':home?'다섯 가지 향 경험하기 ↗':'다시 연결하기';
+  $('start').onclick=()=>home?scrollSection_(projectReady()?'specialOrder':'shop'):load();
+  $('campaignPrice').textContent=projectReady()?'5mL 참여비 0원 · 단독 배송비 '+money(totals([{price:0,quantity:1}]).shipping)+' · 일반 상품과 합배송 가능':home?'006 무료 참여 준비 중 · 디스커버리 세트는 지금 만날 수 있어요.':'주문 정보를 불러오지 못했어요.';
   const recent=home?.recent?.find(w=>w.scent===editionId&&w.story);
   $('memoryText').textContent=!home?'연결 후 공개 기록을 확인할 수 있어요.':!count?'첫 장은 비어 있어요. 2026-006을 맡고 떠오른 장면을 남겨주세요.':'먼저 향을 맡아보고 싶다면, 다른 사람의 기억은 나중에 읽어도 좋아요.';
   if(count&&recent){
@@ -903,8 +990,7 @@ function activeScents(){return [...new Set((home?.scents||[]).filter(s=>s.active
 function productReason(p){let n=activeScents().length;return p.active===false?'판매 준비 중':p.rule==='distinct'&&n<p.units?'서로 다른 향 '+p.units+'종 확보 후 판매':!n?'향 등록 후 판매':!eligibleProduct(p)||!home.products.some(x=>x.id===p.id)?'판매 준비 중':''}
 function syncProductSelection(){
  const locked=!home?.open||!!requestId||submitting, single=sampleFor(editionId);
- $('specialAdd').disabled=$('specialQty').disabled=locked||!single;
- $('specialPrice').textContent=single?money(single.price):'현재 구매 불가';
+ updatePacks();
  $('product').disabled=locked||!product();
  document.querySelectorAll('#scentChoices select,#scentChoices button').forEach(x=>x.disabled=locked);
  $('quantity').disabled=locked||!product();
@@ -912,15 +998,15 @@ function syncProductSelection(){
 }
 function refreshBuyLabels(){
  const p=product(),single=sampleFor(editionId);
- for(const [item,input,btn,title] of [[single,'specialQty','specialAdd','006 담기'],[p,'quantity','addCart','선택한 향 담기']]){
+ for(const [item,input,btn,title] of [[p,'quantity','addCart','선택한 향 담기']]){
    const qty=Number($(input).value);
    $(btn).textContent=title+(item&&Number.isInteger(qty)&&qty>=1&&qty<=20?' · '+money(item.price*qty):'');
  }
 }
-$('quantity').oninput=$('specialQty').oninput=refreshBuyLabels;
+$('quantity').oninput=refreshBuyLabels;
 function renderProducts(){
  const select=$('product'),selected=select.value,single=sampleFor(editionId);
- const catalog=[...(home.catalog||home.products)].sort((a,b)=>a.volume-b.volume||a.units-b.units);
+ const catalog=[...(home.catalog||home.products)].filter(p=>p.id!==projectSku).sort((a,b)=>a.volume-b.volume||a.units-b.units);
  const usable=[];
  select.replaceChildren();$('productOptions').replaceChildren();$('productOptions').setAttribute('aria-busy','false');
  for(const p of catalog){
@@ -961,16 +1047,17 @@ if(p?.units===1){
  choice.onchange();
 }else if(p){let ids=activeScents(),n=p.rule==='same'?1:p.units,auto=isDiscovery(p)&&ids.length===p.units;if(auto){let panel=el('div',undefined,'autoScentPanel'),title=el('p','판매 중인 다섯 가지 향이 구성되었습니다.','productOptionName'),list=el('div',undefined,'autoScentList');for(const id of ids){let tag=el('span',undefined,'autoScentId');tag.append(scentMark(id));list.append(tag);let s=el('select');s.className='scentChoice';s.hidden=true;s.tabIndex=-1;let o=el('option',id);o.value=id;s.append(o);panel.append(s)}panel.append(title,list,el('p','각각 '+p.volume+'ml · 총 '+(p.volume*p.units)+'ml','help'));r.append(panel)}else{let used=new Set();for(let i=0;i<n;i++){let label=el('label',p.rule==='same'?'동일한 향 '+p.units+'개':n===1?'향 번호':'향 '+(i+1),'choiceLabel'),s=el('select');s.className='scentChoice';let blank=el('option','향을 선택하세요');blank.value='';s.append(blank);ids.forEach(id=>{let o=el('option',id);o.value=id;s.append(o)});if(ids.includes(previous[i])&&(p.rule!=='distinct'||!used.has(previous[i]))){s.value=previous[i];used.add(s.value)}const preview=el('span',undefined,'scentSelectionPreview');const updatePreview=()=>{preview.replaceChildren();if(s.value)preview.append(scentMark(s.value,true))};s.onchange=()=>{syncDistinctChoices();updatePreview()};label.append(s,preview);updatePreview();r.append(label)}if(p.rule==='distinct')r.append(el('p','서로 다른 향 '+p.units+'종을 선택해주세요.','help'))}syncDistinctChoices()}syncProductSelection();$('addCart').disabled=!home?.open||!p||!!requestId||submitting;}
 $('product').onchange=()=>{$('quantity').value='1';msg('cartMessage','');renderChoices()};
-function totals(){let subtotal=cart.reduce((a,l)=>a+l.price*l.quantity,0),shipping=subtotal>0&&subtotal<(home?.free??30000)?(home?.shipping??3000):0;return {subtotal,shipping,total:subtotal+shipping}}function renderCart(){let r=$('cartList');r.replaceChildren();if(!cart.length)r.append(el('p','장바구니가 비어 있습니다.','muted'));cart.forEach((l,i)=>{let row=el('div',undefined,'cartrow'),info=el('div');info.append(el('strong',l.label+' × '+l.quantity),el('span',l.scents.join(' / '),'help'),el('span',money(l.price*l.quantity)));row.append(info,button('삭제',()=>{if(submitting||requestId)return;cart.splice(i,1);renderCart()}));r.append(row)});let t=totals();$('sub').textContent=money(t.subtotal);$('ship').textContent=money(t.shipping);$('total').textContent=money(t.total);$('progress').style.width=Math.min(100,t.subtotal/(home?.free??30000)*100)+'%';$('freeText').textContent=t.subtotal>=(home?.free??30000)?'무료배송 적용':money((home?.free??30000)-t.subtotal)+' 더 구매하면 무료배송';$('orderBtn').disabled=!home?.open||!cart.length||submitting;$('addCart').disabled=!home?.open||!product()||!home.scents.some(s=>s.active)||!!requestId||submitting;syncProductSelection();syncMobileCart_()}
+function renderCart(){shipPicker($('shipPick'));cartRows($('cartList'));let t=totals();$('sub').textContent=money(t.subtotal);$('ship').textContent=money(t.shipping);$('total').textContent=money(t.total);$('progress').style.width=Math.min(100,t.subtotal/(home?.free??30000)*100)+'%';$('freeText').textContent=t.subtotal>=(home?.free??30000)?'무료배송 적용':money((home?.free??30000)-t.subtotal)+' 더 구매하면 무료배송';$('orderBtn').disabled=!home?.open||!cart.length||submitting;$('addCart').disabled=!home?.open||!product()||!home.scents.some(s=>s.active)||!!requestId||submitting;syncProductSelection();syncMobileCart_()}
 $('specialAdd').onclick=()=>putInCart(true);
 $('addCart').onclick=()=>putInCart(false);
-function putInCart(special){
+function putInCart(special,starter=null){
  if(submitting||requestId||!home?.open)return;
- const box=special?'specialMessage':'cartMessage',p=special?sampleFor(editionId):product(),q=Number($(special?'specialQty':'quantity').value);
- let s=special?[editionId]:[...document.querySelectorAll('#scentChoices .scentChoice')].map(x=>x.value);
+ if(special&&(!projectReady()||cart.some(isProject)))return;
+ const box=starter?'discoveryMsg':special?'specialMessage':'cartMessage',p=starter||(special?projectItem:product()),q=special||starter?1:Number($('quantity').value);
+ let s=starter?[...discoveryIds]:special?[editionId]:[...document.querySelectorAll('#scentChoices .scentChoice')].map(x=>x.value);
  if(!Number.isInteger(q)||q<1||q>20){msg(box,'수량은 1부터 20까지 입력해주세요.',true);return}
  if(!p||s.some(x=>!x)){msg(box,'향 번호를 선택해주세요.',true);return}
- if(s.length!==(p.rule==='same'?1:p.units)||s.some(x=>!activeScents().includes(x))||(p.rule==='distinct'&&new Set(s).size!==s.length)){msg(box,'향과 수량을 확인해주세요. 세트는 서로 다른 향을 선택해주세요.',true);return}if(p.rule==='same')s=Array(p.units).fill(s[0]);else if(p.rule==='distinct')s.sort();let existing=cart.find(l=>l.productId===p.id&&l.scents.join(',')===s.join(','));if(existing&&existing.quantity+q>20){msg(box,'한 구성당 최대 20세트입니다.',true);return}if(existing)existing.quantity+=q;else cart.push({productId:p.id,label:p.label,price:p.price,scents:s,quantity:q});msg(box,s.join(' / ')+' · '+p.volume+'mL '+(p.units*q)+'병을 장바구니에 담았습니다.');renderCart();pulseMobileCart_()};
+ if(s.length!==(p.rule==='same'?1:p.units)||s.some(x=>!activeScents().includes(x))||(p.rule==='distinct'&&new Set(s).size!==s.length)){msg(box,'향과 수량을 확인해주세요. 세트는 서로 다른 향을 선택해주세요.',true);return}if(p.rule==='same')s=Array(p.units).fill(s[0]);else if(p.rule==='distinct')s.sort();let existing=cart.find(l=>l.productId===p.id&&l.scents.join(',')===s.join(','));if(existing&&existing.quantity+q>20){msg(box,'한 구성당 최대 20세트입니다.',true);return}if(existing)existing.quantity+=q;else cart.push({productId:p.id,label:isDiscovery(p)&&s.join()===discoveryIds.join()?'Discovery Set 001–005':p.label,price:p.price,scents:s,quantity:q});shipment='both';msg(box,starter?'001–005 다섯 병을 담았어요.':special?'006 한 병을 담았어요.':s.join(' / ')+' · '+p.volume+'mL '+(p.units*q)+'병을 담았어요.');renderCart();pulseMobileCart_();renderMobileCart_(open('CART'));$('modal').scrollTop=0};
 </script>
 <script>
 // Shipping field structure and Kakao postcode flow ported from illvii.com v1.06.
@@ -1007,12 +1094,12 @@ function showOrderReceipt(receipt){
 // A definitive PRICE_CHANGED response is generated before any order write. Network failures retain the same request ID.
 function applyPriceQuote(quote){
   if(!home||!quote||!quote.prices||typeof quote.prices!=='object'||!Number.isSafeInteger(quote.free)||quote.free<0||!Number.isSafeInteger(quote.shippingRate)||quote.shippingRate<0)return false;
-  const updated=cart.map(line=>({...line,price:quote.prices[line.productId]}));
-  if(updated.some(line=>!Number.isSafeInteger(line.price)||line.price<1))return false;
+  const updated=currentLines().map(line=>({...line,price:quote.prices[line.productId]}));
+  if(updated.some(line=>!Number.isSafeInteger(line.price)||(isProject(line)?line.price!==0:line.price<1)))return false;
   const subtotal=updated.reduce((a,line)=>a+line.price*line.quantity,0),shipping=subtotal>=quote.free?0:quote.shippingRate;
   if(subtotal!==quote.subtotal||shipping!==quote.shipping||subtotal+shipping!==quote.total)return false;
   const updateProducts=products=>products.map(p=>Object.hasOwn(quote.prices,p.id)?{...p,price:quote.prices[p.id]}:p);
-  home={...home,products:updateProducts(home.products),catalog:updateProducts(home.catalog||home.products),free:quote.free,shipping:quote.shippingRate};cart=updated;return true;
+  home={...home,products:updateProducts(home.products),catalog:updateProducts(home.catalog||home.products),free:quote.free,shipping:quote.shippingRate};cart=cart.map(l=>Object.hasOwn(quote.prices,l.productId)?{...l,price:quote.prices[l.productId]}:l);return true;
 }
 // v0.38 — server capability gate prevents silent receipt data loss during rollout.
 function cashReceiptType_(){return document.querySelector('input[name=cashReceiptType]:checked')?.value||'none'}
@@ -1048,7 +1135,10 @@ function renderPublicCashReceipt_(root,cr){
  root.append(box);
 }
 
-let pendingPayload=null;$('orderForm').onsubmit=async e=>{e.preventDefault();if(submitting||!home?.open||!cart.length)return;let f=$('orderForm');if(!pendingPayload){if(!f.reportValidity())return;if(!/^01\d{8,9}$/.test(onlyNumbers($('phone').value))||!/^\d{5}$/.test($('postcode').value)||!$('baseAddress').value.trim()||!$('detailAddress').value.trim()||!$('customerName').value.trim()){msg('orderMessage','연락처와 주소 검색을 확인해주세요.',true);return}let cashReceipt;try{cashReceipt=cashReceiptPayload_()}catch(e){msg('orderMessage',e.message,true);return}requestId=randomId();pendingPayload={requestId,cashReceipt,expectedTotal:totals().total,cart:cart.map(({productId,scents,quantity,price})=>({productId,scents:[...scents],quantity,expectedPrice:price})),name:$('customerName').value.trim(),phone:$('phone').value,postcode:$('postcode').value,baseAddress:$('baseAddress').value,detailAddress:$('detailAddress').value,deliveryMemo:$('deliveryMemo').value==='직접 입력'?$('customDeliveryMemo').value:$('deliveryMemo').value,entranceCode:$('hasEntranceCode').checked?$('entranceCode').value:'',memo:$('memo').value.replace(/^공동현관 출입번호:\s*.*(?:\n|$)/,'').trim(),consent:$('termsAgree').checked&&$('privacyAgree').checked&&$('refundAgree').checked,consentVersion:home.policyVersion}}submitting=true;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=true);renderCart();msg('orderMessage','주문을 저장하는 중입니다.');try{let receipt=await rpc('submitOrder',pendingPayload);cart=[];requestId=null;pendingPayload=null;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);f.reset();syncCashReceiptForm_();$('hasEntranceCode').onchange();$('deliveryMemo').onchange({target:$('deliveryMemo')});$('resetPending')?.remove();msg('orderMessage','주문 접수 완료');showOrderReceipt(receipt);}catch(err){if(err.code==='PRICE_CHANGED'&&applyPriceQuote(err.quote)){const previous=pendingPayload.expectedTotal;requestId=null;pendingPayload=null;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);syncCashReceiptForm_();$('resetPending')?.remove();renderProducts();renderCart();msg('orderMessage','상품가격이 변경되어 주문금액을 갱신했습니다.\n기존 '+money(previous)+' → 현재 '+money(err.quote.total)+'\n변경된 주문요약을 확인한 후 주문 접수하기를 다시 눌러주세요.',true);return;}msg('orderMessage',err.message+'\n접수 여부가 불확실할 수 있습니다. 같은 주문으로 재시도하거나 운영자에게 문의해주세요. 요청번호: '+requestId,true);if(!$('resetPending')){let b=button('운영자 확인 후 새 주문 시작',()=>{if(!confirm('운영자에게 해당 요청의 미접수 여부를 확인했나요? 중복 주문을 방지하기 위해 확인 후에만 새 주문을 시작하세요.'))return;requestId=null;pendingPayload=null;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);b.remove();syncCashReceiptForm_();renderCart();msg('orderMessage','주문을 다시 확인해주세요.');});b.id='resetPending';$('orderMessage').after(b)}}finally{submitting=false;renderCart()}};
+let pendingPayload=null;$('orderForm').onsubmit=async e=>{e.preventDefault();if(submitting||!home?.open||!cart.length)return;let f=$('orderForm');if(!pendingPayload){if(!f.reportValidity())return;if(!/^01\d{8,9}$/.test(onlyNumbers($('phone').value))||!/^\d{5}$/.test($('postcode').value)||!$('baseAddress').value.trim()||!$('detailAddress').value.trim()||!$('customerName').value.trim()){msg('orderMessage','연락처와 주소 검색을 확인해주세요.',true);return}let cashReceipt;try{cashReceipt=cashReceiptPayload_()}catch(e){msg('orderMessage',e.message,true);return}requestId=randomId();pendingPayload={requestId,cashReceipt,expectedTotal:totals().total,cart:currentLines().map(({productId,scents,quantity,price})=>({productId,scents:[...scents],quantity,expectedPrice:price})),name:$('customerName').value.trim(),phone:$('phone').value,postcode:$('postcode').value,baseAddress:$('baseAddress').value,detailAddress:$('detailAddress').value,deliveryMemo:$('deliveryMemo').value==='직접 입력'?$('customDeliveryMemo').value:$('deliveryMemo').value,entranceCode:$('hasEntranceCode').checked?$('entranceCode').value:'',memo:$('memo').value.replace(/^공동현관 출입번호:\s*.*(?:\n|$)/,'').trim(),consent:$('termsAgree').checked&&$('privacyAgree').checked&&$('refundAgree').checked,consentVersion:home.policyVersion}}submitting=true;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=true);renderCart();msg('orderMessage','주문을 저장하는 중입니다.');try{const sent=currentLines(),combined=sent.some(isProject)&&sent.some(l=>!isProject(l));let receipt=await rpc('submitOrder',pendingPayload);cart=cart.filter(l=>!sent.includes(l));shipment='both';for(const k of ['specialMessage','discoveryMsg','cartMessage'])msg(k,'');$('quantity').value='1';requestId=null;pendingPayload=null;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);f.reset();syncCashReceiptForm_();$('hasEntranceCode').onchange();$('deliveryMemo').onchange({target:$('deliveryMemo')});$('resetPending')?.remove();msg('orderMessage','주문 접수 완료');showOrderReceipt(receipt);if(combined)$('dialogBody').append(el('p','프로젝트 006과 일반 향수를 한 상자로 보내드려요.','help'));if(cart.length)$('dialogBody').append(button('남은 상품 따로 주문하기 ↗',()=>renderMobileCart_(open('CART')),'full'));}catch(err){
+if(err.code==='PROJECT_DUPLICATE'){
+ requestId=null;pendingPayload=null;cart=cart.filter(l=>!isProject(l));[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);syncCashReceiptForm_();$('resetPending')?.remove();msg('specialMessage',err.message,true);msg('orderMessage',err.message+(cart.length?' 일반 상품은 아직 접수되지 않았어요. 금액 확인 후 다시 주문해주세요.':''),true);return;
+}if(err.code==='PRICE_CHANGED'&&applyPriceQuote(err.quote)){const previous=pendingPayload.expectedTotal;requestId=null;pendingPayload=null;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);syncCashReceiptForm_();$('resetPending')?.remove();renderProducts();renderCart();msg('orderMessage','상품가격이 변경되어 주문금액을 갱신했습니다.\n기존 '+money(previous)+' → 현재 '+money(err.quote.total)+'\n변경된 주문요약을 확인한 후 주문 접수하기를 다시 눌러주세요.',true);return;}msg('orderMessage',err.message+'\n접수 여부가 불확실할 수 있습니다. 같은 주문으로 재시도하거나 운영자에게 문의해주세요. 요청번호: '+requestId,true);if(!$('resetPending')){let b=button('운영자 확인 후 새 주문 시작',()=>{if(!confirm('운영자에게 해당 요청의 미접수 여부를 확인했나요? 중복 주문을 방지하기 위해 확인 후에만 새 주문을 시작하세요.'))return;requestId=null;pendingPayload=null;[...f.querySelectorAll('input,select,textarea,button')].forEach(x=>x.disabled=false);b.remove();syncCashReceiptForm_();renderCart();msg('orderMessage','주문을 다시 확인해주세요.');});b.id='resetPending';$('orderMessage').after(b)}}finally{submitting=false;renderCart()}};
 // Only a confirmed, paid order can show shipment progress and the public courier link.
 function renderDeliveryProgress_(d,status,root){
   const names={received:'주문 접수',preparing:'상품 준비 중',shipped:'발송 완료',delivered:'배송 완료',cancelled:'주문 취소'};
@@ -1202,10 +1292,10 @@ window.addEventListener('resize',()=>{if(futureModal.open)drawFuture()});documen
 // v0.35 — all cart views read and edit the existing cart array.
 function syncMobileCart_(){
   const count=cart.reduce((n,l)=>n+l.quantity,0),t=totals(),b=$('mobileCartBtn');
-  $('mobileCartAmount').textContent=money(t.subtotal);
+  $('mobileCartAmount').textContent=money(t.total);
   $('mobileCartCount').textContent=count>99?'99+':String(count);
   $('mobileCartCount').hidden=!count;
-  b.setAttribute('aria-label','장바구니, '+count+'세트, 상품금액 '+money(t.subtotal));
+  b.setAttribute('aria-label','장바구니, '+count+'세트, 배송비 포함 '+money(t.total));
   if($('modal').open&&$('dialogLabel').textContent==='CART')renderMobileCart_($('dialogBody'));
 }
 function pulseMobileCart_(){
@@ -1214,13 +1304,7 @@ function pulseMobileCart_(){
 function renderMobileCart_(root){
   root.replaceChildren();heading(root,'장바구니','선택한 향과 주문금액을 확인해 주세요.');
   const rows=el('div',undefined,'mobileCartRows');
-  if(!cart.length)rows.append(el('p','장바구니가 비어 있습니다.','muted'));
-  cart.forEach((l,i)=>{
-    const row=el('div',undefined,'cartrow'),info=el('div');
-    info.append(el('strong',l.label+' × '+l.quantity),el('span',l.scents.join(' / '),'help'),el('span',money(l.price*l.quantity)));
-    const remove=button('삭제',()=>{if(submitting||requestId)return;cart.splice(i,1);renderCart()});
-    remove.disabled=submitting||!!requestId;remove.setAttribute('aria-label',l.label+' 삭제');row.append(info,remove);rows.append(row);
-  });root.append(rows);
+  cartRows(rows);const pick=el('div',undefined,'shipPicker');shipPicker(pick);root.append(rows,pick);
   const t=totals(),free=home?.free??30000,track=el('div',undefined,'progress'),fill=el('div');
   fill.style.width=Math.min(100,t.subtotal/Math.max(1,free)*100)+'%';track.append(fill);
   root.append(track,el('p',t.subtotal>=free?'무료배송 적용':money(free-t.subtotal)+' 더 구매하면 무료배송','help'));
@@ -1230,7 +1314,7 @@ function renderMobileCart_(root){
   const actions=el('div',undefined,'mobileCartActions');
   const checkout=button(requestId?'주문 접수 상태 확인 ↗':'주문정보 입력하기 ↗',()=>{close();scrollSection_(requestId?'orderSummaryPanel':'customerStep')},'primary');
   checkout.disabled=!cart.length||!home?.open||submitting;
-  actions.append(checkout,button('계속 향 둘러보기',()=>{close();if(!cart.length)scrollSection_('shop')}));
+  actions.append(checkout,button('계속 향 둘러보기',()=>{close();scrollSection_('shop')}));
   root.append(actions);
 }
 $('mobileCartBtn').onclick=()=>renderMobileCart_(open('CART'));
