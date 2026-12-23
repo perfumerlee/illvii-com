@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- ILLVII Small MVP v0.48 | schema 1 | Project 001 / 100 memories -->
+<!-- ILLVII Small MVP v0.49 | schema 1 | Project 001 / 100 memories -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><link rel="icon" href="./assets/illvii-pattern-yellow.svg" type="image/svg+xml"><title>ILLVII — A World of Your Own.</title>
-<meta name="application-version" content="0.48">
+<meta name="application-version" content="0.49">
 <script>let scannedWorldPass='';(()=>{const m=location.hash.match(/^#pass=([a-f0-9]{64})$/);if(m){scannedWorldPass=m[1];document.documentElement.classList.add('passIntroPending');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}})();</script>
 <script>
 let linkedDeliveryCode='';
@@ -284,6 +284,15 @@ header .mobileCartBtn{display:none}
 .cashReceiptStep .help{line-height:1.6;margin-top:9px}
 .cashReceiptPublic{border:1px solid var(--line);background:white;padding:12px 14px;margin-top:14px}
 .cashReceiptPublic a{display:inline-block;margin-top:8px;font-size:12px}
+#specialOrder #specialPrice{color:var(--tone);font-size:15px;line-height:1.5}
+#deliveryGuide{margin:14px 0 6px;font-size:14px;line-height:1.55;color:#514338}
+#deliveryGuide>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 6px;padding:3px 0}
+#deliveryGuide dd{margin:0 0 0 auto;font-weight:600;color:#342b23}
+#deliveryGuide>div+div dd{color:var(--tone)}
+#specialOrder #deliveryGuide+.help{margin:8px 0 0}
+@media(max-width:400px){#deliveryGuide{font-size:13px}}
+@media(max-width:359px){#deliveryGuide>div{display:block;padding:5px 0}}
+.memoryHero #campaignPrice{white-space:pre-line;word-break:keep-all;font-size:13px;line-height:1.65}
 </style><style>
 .memoryHero,.memoryMap{word-break:keep-all;grid-template-columns:1fr 1fr;gap:6%}
 .memoryHero{gap:clamp(28px,6vw,84px);padding:52px 0 58px}
@@ -418,12 +427,16 @@ header .mobileCartBtn{display:none}
 <section id="specialOrder" class="buyBlock">
 <div class="buyKicker">프로젝트 참여 <span>PROJECT 001</span></div>
 <h3>100개의 기억</h3>
-<p>향을 맡고 떠오른 장면을 WORLD PASS로 남겨주세요.</p>
+<p>이 향을 맡고 떠오른 장면을 WORLD PASS에 한 줄로 남겨주세요.</p>
 <div class="fixedBottle">
 <div class="memoryPrint" aria-hidden="true"></div>
 <div><strong>2026-006</strong><span>5mL 한 병 · WORLD PASS 포함</span><b id="specialPrice">가격 확인 중</b></div>
 </div>
-<p class="help">연락처당 한 번, 한 병만 신청할 수 있어요. 일반 상품과 함께 신청하면 한 상자로 배송됩니다.</p>
+<dl id="deliveryGuide" hidden>
+<div><dt>이 향만 받으면</dt><dd id="soloDelivery"></dd></div>
+<div><dt>일반 상품과 함께 받으면</dt><dd>추가 배송비 없음</dd></div>
+</dl>
+<p class="help">연락처당 한 번, 한 병만 신청할 수 있어요.</p>
 <button id="specialAdd" type="button" disabled>참여 준비 중</button>
 <p class="message" id="specialMessage" role="status"></p>
 </section>
@@ -611,7 +624,7 @@ header .mobileCartBtn{display:none}
 <script>
 // 새 WORLD 전용 Apps Script 웹앱의 /exec URL을 입력하세요. 기존 주문 API URL과 혼용하지 않습니다.
 const ORDER_WEB_APP_URL='https://script.google.com/macros/s/AKfycbzLGeGg-Kmj7Tci9EgSbzFpG-anAEfoXbsLh2sELRshmGS-s92_8pz2K3z0r1-m-3bopA/exec';
-const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.48',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
+const $=id=>document.getElementById(id),demo=location.protocol==='file:',V='0.49',money=n=>Number(n||0).toLocaleString('ko-KR')+'원',safeColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#A3A39D';
 function randomId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}
 const demoStories=[['#A6B8A5','고요함','기억','숲','오래전에 걸었던 숲길이 생각났다. 다시 돌아가고 싶은 어느 날의 공기였다.'],['#D0AA96','햇살','온기','오후','햇살이 스며드는 오래된 방에서 잠시 시간을 잊어버린 듯한 느낌이었다.'],['#91A8BE','여행','새벽','자유','낯선 도시에서 맞이한 첫 아침의 차분하고 맑은 공기가 떠올랐다.'],['#B4A1C4','꿈','상상','밤','잠들기 직전에 떠오르는 희미한 기억처럼 조용히 사라지는 향이었다.'],['#D6C18A','빛','설렘','여름','어디론가 떠나고 싶은 날의 마음과 닮아 있어 한참을 머물고 싶었다.'],['#BE94A5','시간','꽃','그리움','오래도록 간직하고 싶은 순간을 작은 상자 속에 담아둔 듯한 기분이었다.']];
 const demoWorlds=demoStories.map((x,i)=>({id:'W-DEMO-'+String(i+1).padStart(3,'0'),no:i+1,scent:'2026-00'+(i%3+1),color:x[0],keywords:x.slice(1,4),story:x[4],seed:i+1,renderer:1,date:'2026-12-13'}));let home=null,cart=[],requestId=null,submitting=false,pass=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hit=[],time=0,last=0;const colors=demoWorlds.map(w=>w.color);
@@ -729,7 +742,9 @@ function updatePacks(){
  $('discoveryPrice').textContent=p?'단독 주문 시 배송비 포함 '+money(totals([{price:p.price,quantity:1}]).total):'판매 중인 향을 아래에서 직접 선택할 수 있어요.';
  $('specialAdd').disabled=locked||joined||!projectReady();
  $('specialAdd').textContent=joined?'신청 목록에 담았어요':projectReady()?'프로젝트 참여하기':'참여 준비 중';
- $('specialPrice').textContent=projectReady()?'참여비 0원 · 단독 배송비 '+money(totals([{price:0,quantity:1}]).shipping):'무료 참여 준비 중';
+ $('specialPrice').textContent=projectReady()?'일비가 향을 선물해요': '무료 참여 준비 중';
+ $('deliveryGuide').hidden=!projectReady();
+ if(projectReady())$('soloDelivery').textContent='배송비 '+money(totals([{price:0,quantity:1}]).shipping)+'만 내요';
  $('jumpCart').hidden=!cart.length;
  $('cartLink').textContent='주문 내역 확인 · '+money(totals().total)+' ↗';
  $('combineNote').textContent=bothKinds()?(shipment==='both'?'합배송 선택됨 · 배송지 한 번 입력':'개별 주문 선택됨'):'배송비 포함 예상 금액';
@@ -759,7 +774,7 @@ function renderEdition(){
   $('start').disabled=false;
   $('start').textContent=projectReady()?'006 프로젝트 참여하기 ↗':home?'다섯 가지 향 경험하기 ↗':'다시 연결하기';
   $('start').onclick=()=>home?scrollSection_(projectReady()?'specialOrder':'shop'):load();
-  $('campaignPrice').textContent=projectReady()?'5mL 참여비 0원 · 단독 배송비 '+money(totals([{price:0,quantity:1}]).shipping)+' · 일반 상품과 합배송 가능':home?'006 무료 참여 준비 중 · 디스커버리 세트는 지금 만날 수 있어요.':'주문 정보를 불러오지 못했어요.';
+  $('campaignPrice').textContent=projectReady()?'일비가 향수 5mL 한 병과 WORLD PASS를 선물해요.\n단독 신청은 배송비 '+money(totals([{price:0,quantity:1}]).shipping)+'만 내요. 합배송은 추가 배송비가 없어요.':home?'006 무료 참여 준비 중 · 디스커버리 세트는 지금 만날 수 있어요.':'주문 정보를 불러오지 못했어요.';
   const recent=home?.recent?.find(w=>w.scent===editionId&&w.story);
   $('memoryText').textContent=!home?'연결 후 공개 기록을 확인할 수 있어요.':!count?'첫 장은 비어 있어요. 2026-006을 맡고 떠오른 장면을 남겨주세요.':'먼저 향을 맡아보고 싶다면, 다른 사람의 기억은 나중에 읽어도 좋아요.';
   if(count&&recent){
