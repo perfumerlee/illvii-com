@@ -93,9 +93,7 @@ const version='brief-20261226-03';
 
 $('date').min=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 $('date').addEventListener('click',function(){try{this.showPicker?.()}catch{}});
-function showPolicy(){if(location.hash==='#privacy')$('privacy').open=true}
-$('privacyLink').addEventListener('click',()=>{$('privacy').open=true});
-window.addEventListener('hashchange',showPolicy);showPolicy();
+
 const choices=['bottle','labelType','carton'],names={BOTTLE15:'15mL',BOTTLE30:'30mL',BOTTLE50:'50mL',BOTTLE100:'100mL',LABEL_CUSTOM:'맞춤 라벨',CARTON50:'맞춤 50개',STD1:'기성 1도 10장',STD4:'기성 4도 10장'};
 function formatPhone(raw){const v=raw.replace(/\D/g,'').slice(0,11);return v.length<=3?v:v.length<=7?v.slice(0,3)+'-'+v.slice(3):v.slice(0,3)+'-'+v.slice(3,-4)+'-'+v.slice(-4)}
 $('phone').oninput=$('phone').onchange=e=>e.target.value=formatPhone(e.target.value);
@@ -242,7 +240,27 @@ $('productionForm').onsubmit=async e=>{
  finally{clearTimeout(timer)}
 };
 if('IntersectionObserver' in window){const visible=new Set();const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}$('dock').hidden=visible.size>0});observer.observe(document.querySelector('.hero'));observer.observe($('fragrance'));observer.observe($('brief'));observer.observe($('productionForm'))}
-document.querySelectorAll('a[href="#production"]').forEach(a=>a.onclick=()=>$('production').open=true);
-if(location.hash==='#production')$('production').open=true;
+function goToSection(hash,initial=false){
+ const section=document.getElementById(hash.slice(1));
+ if(!section)return;
+ if(section.tagName==='DETAILS')section.open=true;
+ if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+ const focus=section.tagName==='DETAILS'?section.querySelector('summary'):section;
+ if(!focus.hasAttribute('tabindex')&&focus===section)focus.tabIndex=-1;
+ focus.focus({preventScroll:true});
+ const behavior=initial?'instant':'auto';
+ if(hash==='#top')window.scrollTo({top:0,behavior});
+ else section.scrollIntoView({block:'start',behavior});
+}
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+ const link=event.target.closest('a[href^="#"]');
+ if(!link||link.target||link.hasAttribute('download')||!document.getElementById(link.hash.slice(1)))return;
+ event.preventDefault();
+ goToSection(link.hash);
+});
+function followSharedLink(){if(location.hash)goToSection(location.hash,true)}
+window.addEventListener('hashchange',followSharedLink);
+followSharedLink();
 load();
 </script></html>
