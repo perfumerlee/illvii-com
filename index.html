@@ -227,9 +227,6 @@ function goToSection(hash,initial=false){
  if(!section)return;
  if(section.tagName==='DETAILS')section.open=true;
  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
- const focus=section.tagName==='DETAILS'?section.querySelector('summary'):section;
- if(!focus.hasAttribute('tabindex')&&focus===section)focus.tabIndex=-1;
- focus.focus({preventScroll:true});
  const behavior=initial?'instant':'auto';
  if(hash==='#top')window.scrollTo({top:0,behavior});
  else section.scrollIntoView({block:'start',behavior});
