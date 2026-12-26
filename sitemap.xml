@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://illvii.com/</loc></url>
-<url><loc>https://illvii.com/guide/fragrance-development/</loc></url>
-<url><loc>https://illvii.com/guide/prototyping/</loc></url>
-<url><loc>https://illvii.com/guide/product-design/</loc></url>
-<url><loc>https://illvii.com/guide/development-process/</loc></url>
-<url><loc>https://illvii.com/guide/development-vs-oem/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://illvii.com/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://illvii.com/assets/illvii-perfumery-house-workbench.webp</image:loc></image:image><image:image><image:loc>https://illvii.com/assets/illvii-first-touch-50ml-example.webp</image:loc></image:image><image:image><image:loc>https://illvii.com/assets/illvii-perfume-bottle-pump-cap.webp</image:loc></image:image><image:image><image:loc>https://illvii.com/assets/illvii-perfume-label-example.webp</image:loc></image:image><image:image><image:loc>https://illvii.com/assets/illvii-perfume-carton-example.webp</image:loc></image:image></url>
+  <url><loc>https://illvii.com/guide/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://illvii.com/guide/fragrance-development/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://illvii.com/guide/prototyping/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://illvii.com/guide/product-design/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://illvii.com/guide/development-process/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://illvii.com/guide/development-vs-oem/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://illvii.com/guide/development-cost/</loc><lastmod>2026-12-26</lastmod></url>
+</urlset>

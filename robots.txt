@@ -1,3 +1,15 @@
+# Public editorial and service pages are crawlable.
+# AI search access is separate from model-training policy; existing default access remains unchanged.
 User-agent: *
 Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://illvii.com/sitemap.xml

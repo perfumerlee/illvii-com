@@ -1,0 +1,18 @@
+# ILLVII Perfumery House — 향수 개발 연구소
+
+> 일비는 브랜드 및 예비 브랜드를 위한 맞춤 향 개발과 품평용 향수 시제품 제작 상담 서비스를 제공합니다. 맞춤 향 개발에 초안 1회, 수정 1회 및 시향용 샘플이 포함됩니다. 생산용 향료 원액과 판매용 제조는 별도 견적입니다.
+
+이 문서는 공개 가이드 탐색용 요약입니다. 최신 가격과 제공 범위는 연결된 공식 HTML 문서 및 실시간 견적을 우선합니다. 갱신일: 2026-12-26.
+
+## Official pages
+- [서비스 홈](https://illvii.com/): 개발 서비스 구성 및 상담 신청
+- [가이드 전체](https://illvii.com/guide/): 단계별 공식 안내
+- [맞춤 향 개발](https://illvii.com/guide/fragrance-development/): 맞춤 향 개발은 브랜드의 향 브리프를 바탕으로 조향사가 샘플을 개발하고 시향과 수정으로 향을 확정하는 서비스입니다. 기본 포함 범위와 추가 수정 비용을 확인하세요.
+- [향수 시제품 제작](https://illvii.com/guide/prototyping/): 시향용 향 개발 샘플과 향수 시제품의 차이, 보유 자재, 15·30·50mL 제작 범위와 동일 제품 누적 최대 3개 신청 기준을 안내합니다.
+- [향수 제품 디자인](https://illvii.com/guide/product-design/): 향수 라벨과 단상자의 인쇄용 파일, 기본 편집·기본 디자인·제작관리, 고객 파일 제공 및 사급 입고에 따른 비용 범위를 안내합니다.
+- [향수 제품 개발 과정](https://illvii.com/guide/development-process/): 브랜드 향수 개발의 순서: 향 브리프·시향·수정·향 확정·용기와 패키지 선택·품평용 시제품·생산 상담. 상담 전에 준비할 내용을 안내합니다.
+- [향수 개발과 OEM 제조의 차이](https://illvii.com/guide/development-vs-oem/): 향수 개발은 향과 제품 사양을 정하는 과정이며 OEM 제조는 확정된 사양으로 판매용 제품을 생산하는 단계입니다. 제조 상담은 향 1종당 50개부터 가능합니다.
+- [향수 개발 비용](https://illvii.com/guide/development-cost/): 공개 가격 기준과 부가세, 기본·별도 견적 구분
+
+## Related website
+- [perfumery.kr](https://perfumery.kr/): 향수 OEM/ODM 제조 안내. 개발과 생산은 별도 비용입니다.
