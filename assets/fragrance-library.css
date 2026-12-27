@@ -32,3 +32,6 @@
 
 /* Override the existing form-wide submit button rules for removable fragrance chips. */
 #briefForm .fl-brief .fl-token{width:auto!important;min-width:0!important;margin:0!important;flex:0 0 auto;justify-self:auto;align-self:auto}#briefForm .fl-brief{margin-bottom:10px}
+
+.fl-page-footer>span{white-space:nowrap}
+@media(max-width:360px){.fl-page-footer>span{font-size:11px}}
